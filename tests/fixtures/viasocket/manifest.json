@@ -1,0 +1,688 @@
+{
+  "format_version": 1,
+  "fixture_convention": "Each fixture file contains the action input_schema as JSON. Catalog and action wrapper fields are recorded here; no input_schema members are removed. Hashes cover exact fixture file bytes.",
+  "actions": [
+    {
+      "fixture": "slack_send_message_catalog.json",
+      "integration": "Slack",
+      "action_name": "Send Message",
+      "action_id": "row1jrbor",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/rowbu58rc/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=slack",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "3176276cf9903cae7be9bf30f3bf490b8e8c6d3bd242d8feb365c7e41cfea492",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "nested input groups",
+        "multiselect",
+        "dictionaries",
+        "visibility conditions",
+        "dynamic dropdown options",
+        "primitive types"
+      ],
+      "expected_capability_diagnostics": [
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "destination.channel_id",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "destination.tagged_users",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "destination.thread_channel_id",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "destination.thread_ts",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "destination.userId",
+            "options"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "bot_details.emoji",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "bot_details.url",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "destination.reply_broadcast",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "destination.tagged_users",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "destination.thread_ts",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "markdown_content",
+            "visibilityCondition"
+          ]
+        }
+      ],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    },
+    {
+      "fixture": "hubspot_create_contact_dynamic_fields.json",
+      "integration": "HubSpot",
+      "action_name": "Create Contact",
+      "action_id": "rowgih4a5txt",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/rowqfz6bv/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=hubspot",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "d38b038a8323461dceb6cc53f7955b4f0f05e233acfeda6da19667a995bdfcbd",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "runtime-generated input group fields",
+        "dynamic multiselect options"
+      ],
+      "expected_capability_diagnostics": [
+        {
+          "code": "dynamic_fields_unavailable",
+          "source_path": [
+            "blocks",
+            "contact_properties",
+            "fieldsGenerator"
+          ]
+        },
+        {
+          "code": "dynamic_fields_unavailable",
+          "source_path": [
+            "inputFields",
+            1,
+            "fieldsGenerator"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "selected_properties",
+            "options"
+          ]
+        }
+      ],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    },
+    {
+      "fixture": "viasocket_empty_input_schema.json",
+      "integration": "HubSpot",
+      "action_name": "List All Line Items",
+      "action_id": "rowr1zts0ob2",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/rowqfz6bv/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=hubspot",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "ecdf99d0c32d2167fe443896d4109445c940181622afa832babc79a7dffbcea6",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "empty no-input schema"
+      ],
+      "expected_capability_diagnostics": [],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    },
+    {
+      "fixture": "asana_create_task_or_subtask.json",
+      "integration": "Asana",
+      "action_name": "Create Task or Subtask",
+      "action_id": "row8zuj34nps",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/rowm0p081h7n/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=asana",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "e8c7369690d9937cd26413ac6da864805aab76ce139c9bca74b02a93d08e6698",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "nested input group",
+        "runtime-generated custom fields",
+        "multiselect",
+        "visibility conditions",
+        "dynamic dropdown options"
+      ],
+      "expected_capability_diagnostics": [
+        {
+          "code": "dynamic_fields_unavailable",
+          "source_path": [
+            "blocks",
+            "custom_field_values",
+            "fieldsGenerator"
+          ]
+        },
+        {
+          "code": "dynamic_fields_unavailable",
+          "source_path": [
+            "inputFields",
+            20,
+            "fieldsGenerator"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "parent_project",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "parent_task_id",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "project",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "selected_custom_fields",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "tag",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "workspace",
+            "options"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "approval_status",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "assignee_email",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "completed",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "custom_field_values",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "description",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "due_at",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "due_date_type",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "due_on",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "followers",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "name",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "parent_project",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "parent_task_id",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "project",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "record_type",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "resource_subtype",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "selected_custom_fields",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "start_at",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "start_date_type",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "start_on",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "tag",
+            "visibilityCondition"
+          ]
+        }
+      ],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    },
+    {
+      "fixture": "google_sheets_add_new_row.json",
+      "integration": "Google Sheets",
+      "action_name": "Add New Row to Sheet",
+      "action_id": "rowxsuumuqrt",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/rowqm5xi2/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=google%20sheets",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "b34952c6f399e3a372251ddc279be1e36aa0dad84b947fac9464ceb88097ee1b",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "runtime-generated column group fields",
+        "multiselect",
+        "visibility conditions",
+        "dynamic dropdown options"
+      ],
+      "expected_capability_diagnostics": [
+        {
+          "code": "dynamic_fields_unavailable",
+          "source_path": [
+            "blocks",
+            "column_name",
+            "fieldsGenerator"
+          ]
+        },
+        {
+          "code": "dynamic_fields_unavailable",
+          "source_path": [
+            "inputFields",
+            4,
+            "fieldsGenerator"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "column_selected",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "grid_Id",
+            "options"
+          ]
+        },
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "spreadsheet_Id",
+            "options"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "column_key",
+            "visibilityCondition"
+          ]
+        }
+      ],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    },
+    {
+      "fixture": "google_drive_upload_files.json",
+      "integration": "Google Drive",
+      "action_name": "Upload Files",
+      "action_id": "rowxrls6ldk2",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/row292jrurzk/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=google%20drive",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "e1a0c96b6ef65e6e1e6fd1f08345b1e820d4392b9c4a054df74804947b5d3ac3",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "primitive fields",
+        "dynamic dropdown options",
+        "visibility conditions"
+      ],
+      "expected_capability_diagnostics": [
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "folder_id",
+            "options"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "permission_role",
+            "visibilityCondition"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "target_mime_type",
+            "visibilityCondition"
+          ]
+        }
+      ],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    },
+    {
+      "fixture": "shopify_create_product.json",
+      "integration": "Shopify",
+      "action_name": "Create Product",
+      "action_id": "rowevg8hakjd",
+      "source_endpoint": "https://plug-service.viasocket.com/api/v1/plugins/rowyvmqz30q7/actions",
+      "service_search_endpoint": "https://flow.sokt.io/func/scri12BSufQM?key=shopify",
+      "retrieval_date": "2026-11-28",
+      "trimmed": false,
+      "removed_fields": [
+        "action_version_id",
+        "key",
+        "description",
+        "versionid",
+        "sample_output",
+        "updated_at",
+        "service catalog object",
+        "triggers collection",
+        "other action records"
+      ],
+      "input_schema_fields_removed": [],
+      "sha256": "513eace8f7fd503f440a73ef98a8c588bc5e7c65aa005b426ad014d487102fe7",
+      "expected_adapter_result": "success",
+      "observed_patterns": [
+        "nested input groups",
+        "dictionary fields",
+        "multiselect",
+        "unsupported html field type",
+        "visibility conditions",
+        "dynamic dropdown options"
+      ],
+      "expected_capability_diagnostics": [
+        {
+          "code": "dynamic_options_unavailable",
+          "source_path": [
+            "blocks",
+            "organization.collection",
+            "options"
+          ]
+        },
+        {
+          "code": "unsupported_field_type",
+          "source_path": [
+            "blocks",
+            "basic.descriptionHtml",
+            "type"
+          ]
+        },
+        {
+          "code": "visibility_condition_unsupported",
+          "source_path": [
+            "blocks",
+            "media.originalSource",
+            "visibilityCondition"
+          ]
+        }
+      ],
+      "preserved_action_metadata_in_manifest": [
+        "name",
+        "action_id"
+      ]
+    }
+  ]
+}

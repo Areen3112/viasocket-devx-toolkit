@@ -1,0 +1,693 @@
+{
+  "steps": {
+    "seo": [
+      "seo.title",
+      "seo.description"
+    ],
+    "root": [
+      "basic",
+      "organization",
+      "options",
+      "pricing",
+      "seo",
+      "media",
+      "claimOwnership"
+    ],
+    "basic": [
+      "basic.title",
+      "basic.descriptionHtml",
+      "basic.handle",
+      "basic.vendor",
+      "basic.productType"
+    ],
+    "media": [
+      "media.mediaContentType",
+      "media.originalSource",
+      "media.alt"
+    ],
+    "options": [
+      "options.productOptions"
+    ],
+    "pricing": [
+      "pricing.giftCard",
+      "pricing.requiresSellingPlan"
+    ],
+    "organization": [
+      "organization.status",
+      "organization.collection",
+      "organization.tags"
+    ],
+    "claimOwnership": [
+      "claimOwnership.bundles"
+    ],
+    "options.productOptions": [
+      "options.productOptions.M11Ah"
+    ],
+    "options.productOptions.M11Ah": [
+      "options.productOptions.M11Ah.key",
+      "options.productOptions.M11Ah.value"
+    ]
+  },
+  "blocks": {
+    "seo": {
+      "key": "seo",
+      "type": "input groups",
+      "label": "SEO",
+      "dependsOn": []
+    },
+    "basic": {
+      "key": "basic",
+      "type": "input groups",
+      "label": "Basic Information",
+      "dependsOn": []
+    },
+    "media": {
+      "key": "media",
+      "type": "input groups",
+      "label": "Media",
+      "dependsOn": []
+    },
+    "options": {
+      "key": "options",
+      "type": "input groups",
+      "label": "Product Options",
+      "dependsOn": []
+    },
+    "pricing": {
+      "key": "pricing",
+      "type": "input groups",
+      "label": "Selling Settings",
+      "dependsOn": []
+    },
+    "media.alt": {
+      "key": "media.alt",
+      "help": "Describe the media for accessibility and SEO.",
+      "type": "string",
+      "label": "Alt Text",
+      "dependsOn": [],
+      "placeholder": "Front view of reusable bottle"
+    },
+    "seo.title": {
+      "key": "seo.title",
+      "help": "Title shown in search engine results.",
+      "type": "string",
+      "label": "SEO Title",
+      "dependsOn": [],
+      "placeholder": "Buy Eco-Friendly Bottle Online"
+    },
+    "basic.title": {
+      "key": "basic.title",
+      "type": "string",
+      "label": "Product Title",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "Reusable Water Bottle"
+    },
+    "basic.handle": {
+      "key": "basic.handle",
+      "help": "Unique URL-friendly identifier. Auto-generated if left empty.",
+      "type": "string",
+      "label": "Product Handle",
+      "dependsOn": [],
+      "placeholder": "reusable-water-bottle"
+    },
+    "basic.vendor": {
+      "key": "basic.vendor",
+      "help": "Brand or supplier name.",
+      "type": "string",
+      "label": "Vendor",
+      "dependsOn": [],
+      "placeholder": "Nike"
+    },
+    "organization": {
+      "key": "organization",
+      "type": "input groups",
+      "label": "Organization",
+      "dependsOn": []
+    },
+    "claimOwnership": {
+      "key": "claimOwnership",
+      "type": "input groups",
+      "label": "Ownership Settings",
+      "dependsOn": []
+    },
+    "seo.description": {
+      "key": "seo.description",
+      "help": "Short description for search engines.",
+      "type": "string",
+      "label": "SEO Description",
+      "dependsOn": [],
+      "placeholder": "Durable eco-friendly reusable bottle."
+    },
+    "pricing.giftCard": {
+      "key": "pricing.giftCard",
+      "help": "Enable this option if the product is sold as a gift card. The Shopify store must have Gift Card Products activated; otherwise, product creation will fail.",
+      "type": "boolean",
+      "label": "Is this a Gift Card?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "dependsOn": [],
+      "customHelp": "Enter true to set this product as a gift card, or false otherwise.",
+      "placeholder": "Select",
+      "customInputLabel": "Is this a Gift Card?",
+      "customPlaceholder": "true"
+    },
+    "basic.productType": {
+      "key": "basic.productType",
+      "help": "Category or classification defined by you.",
+      "type": "string",
+      "label": "Product Type",
+      "dependsOn": [],
+      "placeholder": "Accessories"
+    },
+    "organization.tags": {
+      "key": "organization.tags",
+      "help": "Comma-separated keywords to help organize and search products.",
+      "type": "string",
+      "label": "Product Tags",
+      "dependsOn": [],
+      "placeholder": "summer, eco-friendly"
+    },
+    "organization.status": {
+      "key": "organization.status",
+      "help": "Controls product visibility across sales channels.",
+      "type": "dropdown",
+      "label": "Product Status",
+      "options": [
+        {
+          "label": "Active",
+          "value": "ACTIVE",
+          "sample": "ACTIVE"
+        },
+        {
+          "label": "Archived",
+          "value": "ARCHIVED",
+          "sample": "ARCHIVED"
+        },
+        {
+          "label": "Draft",
+          "value": "DRAFT",
+          "sample": "DRAFT"
+        },
+        {
+          "label": "Unlisted",
+          "value": "UNLISTED",
+          "sample": "UNLISTED"
+        }
+      ],
+      "children": [
+        {
+          "label": "Active",
+          "value": "ACTIVE",
+          "sample": "ACTIVE"
+        },
+        {
+          "label": "Archived",
+          "value": "ARCHIVED",
+          "sample": "ARCHIVED"
+        },
+        {
+          "label": "Draft",
+          "value": "DRAFT",
+          "sample": "DRAFT"
+        },
+        {
+          "label": "Unlisted",
+          "value": "UNLISTED",
+          "sample": "UNLISTED"
+        }
+      ],
+      "dependsOn": [],
+      "customHelp": "Enter the product status value. Supported values: ACTIVE, ARCHIVED, DRAFT, UNLISTED.",
+      "placeholder": "Select",
+      "customInputLabel": "Enter Product Status",
+      "customPlaceholder": "ACTIVE"
+    },
+    "media.originalSource": {
+      "key": "media.originalSource",
+      "help": "Public URL of the media file.",
+      "type": "string",
+      "label": "Media URL",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "https://example.com/image.jpg",
+      "visibilityCondition": "context?.inputData?.media?.mediaContentType"
+    },
+    "basic.descriptionHtml": {
+      "key": "basic.descriptionHtml",
+      "help": "Detailed description of the product (HTML supported).",
+      "type": "html",
+      "label": "Product Description",
+      "dependsOn": [],
+      "placeholder": "<p>Durable and reusable bottle made from stainless steel.</p>"
+    },
+    "claimOwnership.bundles": {
+      "key": "claimOwnership.bundles",
+      "help": "Allow bundling features for this product.",
+      "type": "boolean",
+      "label": "Enable Bundles?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "dependsOn": [],
+      "customHelp": "Enter true to enable bundle ownership for this product, or false otherwise.",
+      "placeholder": "Select",
+      "customInputLabel": "Enable Bundles?",
+      "customPlaceholder": "false"
+    },
+    "media.mediaContentType": {
+      "key": "media.mediaContentType",
+      "type": "dropdown",
+      "label": "Media Type",
+      "options": [
+        {
+          "label": "Image",
+          "value": "IMAGE",
+          "sample": "IMAGE"
+        },
+        {
+          "label": "Video",
+          "value": "VIDEO",
+          "sample": "VIDEO"
+        },
+        {
+          "label": "External Video",
+          "value": "EXTERNAL_VIDEO",
+          "sample": "EXTERNAL_VIDEO"
+        },
+        {
+          "label": "3D Model",
+          "value": "MODEL_3D",
+          "sample": "MODEL_3D"
+        }
+      ],
+      "children": [
+        {
+          "label": "Image",
+          "value": "IMAGE",
+          "sample": "IMAGE"
+        },
+        {
+          "label": "Video",
+          "value": "VIDEO",
+          "sample": "VIDEO"
+        },
+        {
+          "label": "External Video",
+          "value": "EXTERNAL_VIDEO",
+          "sample": "EXTERNAL_VIDEO"
+        },
+        {
+          "label": "3D Model",
+          "value": "MODEL_3D",
+          "sample": "MODEL_3D"
+        }
+      ],
+      "dependsOn": [],
+      "customHelp": "Enter the media content type. Supported values: IMAGE, VIDEO, EXTERNAL_VIDEO, MODEL_3D.",
+      "placeholder": "Select",
+      "customInputLabel": "Media Type",
+      "customPlaceholder": "IMAGE"
+    },
+    "options.productOptions": {
+      "key": "options.productOptions",
+      "help": "Define options like Size or Color. Key = option name, Value = comma-separated values.",
+      "type": "dictionary",
+      "label": "Options",
+      "template": {
+        "key": {
+          "type": "string",
+          "placeholder": "Size"
+        },
+        "value": {
+          "type": "string",
+          "placeholder": "Small, Medium, Large"
+        }
+      },
+      "dependsOn": []
+    },
+    "organization.collection": {
+      "key": "organization.collection",
+      "help": "Select collections to associate with this product.",
+      "type": "multiselect",
+      "label": "Collections",
+      "dependsOn": [],
+      "customHelp": "Use Find Collections Action for the numeric ID from the URL (e.g., 419959996671) or use  it in this format: (gid://shopify/Collection/419959996671)",
+      "placeholder": "Select",
+      "customInputLabel": "Collection IDs",
+      "customPlaceholder": "[\"gid://shopify/Collection/419959996671\", \"gid://shopify/Collection/419959996111\"]"
+    },
+    "pricing.requiresSellingPlan": {
+      "key": "pricing.requiresSellingPlan",
+      "help": "Enable if product is sold via subscription.",
+      "type": "boolean",
+      "label": "Requires Selling Plan?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "dependsOn": [],
+      "customHelp": "Enter true if this product requires a selling plan, or false otherwise.",
+      "placeholder": "Select",
+      "customInputLabel": "Requires Selling Plan?",
+      "customPlaceholder": "false"
+    },
+    "options.productOptions.M11Ah": {
+      "type": "dictionary"
+    },
+    "options.productOptions.M11Ah.key": {
+      "key": "options.productOptions.M11Ah.key",
+      "type": "string",
+      "placeholder": "Size"
+    },
+    "options.productOptions.M11Ah.value": {
+      "key": "options.productOptions.M11Ah.value",
+      "type": "string",
+      "placeholder": "Small, Medium, Large"
+    }
+  },
+  "inputFields": [
+    {
+      "key": "basic",
+      "type": "input groups",
+      "label": "Basic Information",
+      "fields": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": "Product Title",
+          "required": true,
+          "placeholder": "Reusable Water Bottle"
+        },
+        {
+          "key": "descriptionHtml",
+          "help": "Detailed description of the product (HTML supported).",
+          "type": "html",
+          "label": "Product Description",
+          "placeholder": "<p>Durable and reusable bottle made from stainless steel.</p>"
+        },
+        {
+          "key": "handle",
+          "help": "Unique URL-friendly identifier. Auto-generated if left empty.",
+          "type": "string",
+          "label": "Product Handle",
+          "placeholder": "reusable-water-bottle"
+        },
+        {
+          "key": "vendor",
+          "help": "Brand or supplier name.",
+          "type": "string",
+          "label": "Vendor",
+          "placeholder": "Nike"
+        },
+        {
+          "key": "productType",
+          "help": "Category or classification defined by you.",
+          "type": "string",
+          "label": "Product Type",
+          "placeholder": "Accessories"
+        }
+      ]
+    },
+    {
+      "key": "organization",
+      "type": "input groups",
+      "label": "Organization",
+      "fields": [
+        {
+          "key": "status",
+          "help": "Controls product visibility across sales channels.",
+          "type": "dropdown",
+          "label": "Product Status",
+          "options": [
+            {
+              "label": "Active",
+              "value": "ACTIVE",
+              "sample": "ACTIVE"
+            },
+            {
+              "label": "Archived",
+              "value": "ARCHIVED",
+              "sample": "ARCHIVED"
+            },
+            {
+              "label": "Draft",
+              "value": "DRAFT",
+              "sample": "DRAFT"
+            },
+            {
+              "label": "Unlisted",
+              "value": "UNLISTED",
+              "sample": "UNLISTED"
+            }
+          ],
+          "customHelp": "Enter the product status value. Supported values: ACTIVE, ARCHIVED, DRAFT, UNLISTED.",
+          "placeholder": "Select",
+          "customInputLabel": "Enter Product Status",
+          "customPlaceholder": "ACTIVE"
+        },
+        {
+          "key": "collection",
+          "help": "Select collections to associate with this product.",
+          "type": "multiselect",
+          "label": "Collections",
+          "customHelp": "Use Find Collections Action for the numeric ID from the URL (e.g., 419959996671) or use  it in this format: (gid://shopify/Collection/419959996671)",
+          "placeholder": "Select",
+          "customInputLabel": "Collection IDs",
+          "optionsGenerator": "return await get_product_collections() ",
+          "customPlaceholder": "[\"gid://shopify/Collection/419959996671\", \"gid://shopify/Collection/419959996111\"]"
+        },
+        {
+          "key": "tags",
+          "help": "Comma-separated keywords to help organize and search products.",
+          "type": "string",
+          "label": "Product Tags",
+          "placeholder": "summer, eco-friendly"
+        }
+      ]
+    },
+    {
+      "key": "options",
+      "type": "input groups",
+      "label": "Product Options",
+      "fields": [
+        {
+          "key": "productOptions",
+          "help": "Define options like Size or Color. Key = option name, Value = comma-separated values.",
+          "type": "dictionary",
+          "label": "Options",
+          "template": {
+            "key": {
+              "type": "string",
+              "placeholder": "Size"
+            },
+            "value": {
+              "type": "string",
+              "placeholder": "Small, Medium, Large"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "pricing",
+      "type": "input groups",
+      "label": "Selling Settings",
+      "fields": [
+        {
+          "key": "giftCard",
+          "help": "Enable this option if the product is sold as a gift card. The Shopify store must have Gift Card Products activated; otherwise, product creation will fail.",
+          "type": "boolean",
+          "label": "Is this a Gift Card?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": true
+            },
+            {
+              "label": "No",
+              "value": false
+            }
+          ],
+          "customHelp": "Enter true to set this product as a gift card, or false otherwise.",
+          "placeholder": "Select",
+          "customInputLabel": "Is this a Gift Card?",
+          "customPlaceholder": "true"
+        },
+        {
+          "key": "requiresSellingPlan",
+          "help": "Enable if product is sold via subscription.",
+          "type": "boolean",
+          "label": "Requires Selling Plan?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": true
+            },
+            {
+              "label": "No",
+              "value": false
+            }
+          ],
+          "customHelp": "Enter true if this product requires a selling plan, or false otherwise.",
+          "placeholder": "Select",
+          "customInputLabel": "Requires Selling Plan?",
+          "customPlaceholder": "false"
+        }
+      ]
+    },
+    {
+      "key": "seo",
+      "type": "input groups",
+      "label": "SEO",
+      "fields": [
+        {
+          "key": "title",
+          "help": "Title shown in search engine results.",
+          "type": "string",
+          "label": "SEO Title",
+          "placeholder": "Buy Eco-Friendly Bottle Online"
+        },
+        {
+          "key": "description",
+          "help": "Short description for search engines.",
+          "type": "string",
+          "label": "SEO Description",
+          "placeholder": "Durable eco-friendly reusable bottle."
+        }
+      ]
+    },
+    {
+      "key": "media",
+      "type": "input groups",
+      "label": "Media",
+      "fields": [
+        {
+          "key": "mediaContentType",
+          "type": "dropdown",
+          "label": "Media Type",
+          "options": [
+            {
+              "label": "Image",
+              "value": "IMAGE",
+              "sample": "IMAGE"
+            },
+            {
+              "label": "Video",
+              "value": "VIDEO",
+              "sample": "VIDEO"
+            },
+            {
+              "label": "External Video",
+              "value": "EXTERNAL_VIDEO",
+              "sample": "EXTERNAL_VIDEO"
+            },
+            {
+              "label": "3D Model",
+              "value": "MODEL_3D",
+              "sample": "MODEL_3D"
+            }
+          ],
+          "customHelp": "Enter the media content type. Supported values: IMAGE, VIDEO, EXTERNAL_VIDEO, MODEL_3D.",
+          "placeholder": "Select",
+          "customInputLabel": "Media Type",
+          "customPlaceholder": "IMAGE"
+        },
+        {
+          "key": "originalSource",
+          "help": "Public URL of the media file.",
+          "type": "string",
+          "label": "Media URL",
+          "required": true,
+          "placeholder": "https://example.com/image.jpg",
+          "visibilityCondition": "context?.inputData?.media?.mediaContentType"
+        },
+        {
+          "key": "alt",
+          "help": "Describe the media for accessibility and SEO.",
+          "type": "string",
+          "label": "Alt Text",
+          "placeholder": "Front view of reusable bottle"
+        }
+      ]
+    },
+    {
+      "key": "claimOwnership",
+      "type": "input groups",
+      "label": "Ownership Settings",
+      "fields": [
+        {
+          "key": "bundles",
+          "help": "Allow bundling features for this product.",
+          "type": "boolean",
+          "label": "Enable Bundles?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": true
+            },
+            {
+              "label": "No",
+              "value": false
+            }
+          ],
+          "customHelp": "Enter true to enable bundle ownership for this product, or false otherwise.",
+          "placeholder": "Select",
+          "customInputLabel": "Enable Bundles?",
+          "customPlaceholder": "false"
+        }
+      ]
+    }
+  ]
+}

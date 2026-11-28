@@ -1,0 +1,152 @@
+{
+  "steps": {
+    "root": [
+      "selected_properties",
+      "contact_properties",
+      "additional_properties_to_retrieve"
+    ],
+    "contact_properties": []
+  },
+  "blocks": {
+    "contact_properties": {
+      "key": "contact_properties",
+      "help": "Enter values for each selected property. Email is required.",
+      "type": "input groups",
+      "label": "Contact Properties",
+      "dependsOn": [
+        "selected_properties"
+      ],
+      "fieldsGenerator": "async function generateFields() { try { const selected = context.inputData.selected_properties || []; if (!Array.isArray(selected) || selected.length === 0) { return [{ message: 'Please select at least one contact property above to configure the fields.' }]; } const resp = await axios.get('https://api.hubapi.com/properties/v2/contacts/properties', { headers: { 'Content-Type': 'application/json' } }); const properties = resp.data || []; const out = selected.map(name => { const meta = properties.find(p => p.name === name) || { name, label: name, type: 'string' }; const field = { key: meta.name, label: meta.label || meta.name, required: meta.name === 'email', help: meta.description || `Enter ${meta.label || meta.name}`, type: 'string', placeholder: '' }; // map types\n      if (meta.type === 'boolean') { field.type = 'boolean'; field.options = [{ label: 'Yes', value: true }, { label: 'No', value: false }]; }\n      else if (meta.type === 'number') { field.type = 'number'; field.placeholder = `Enter ${meta.label || meta.name}`; }\n      else if (meta.type === 'datetime' || meta.fieldType === 'date') { field.type = 'date'; field.placeholder = 'YYYY-MM-DD or ISO8601'; }\n      else if (meta.type === 'enumeration' || meta.fieldType === 'select') { field.type = 'dropdown'; field.options = Array.isArray(meta.options) ? meta.options.map(o => ({ label: o.label, value: o.value })) : []; }\n      else { field.type = 'string'; field.placeholder = `Enter ${meta.label || meta.name}`; }\n      return field; }); return out; } catch (err) { throw err; } };\n\nreturn await generateFields();"
+    },
+    "selected_properties": {
+      "key": "selected_properties",
+      "help": "Select the contact properties you want to include in this action. Email must be provided at runtime.",
+      "type": "multiselect",
+      "label": "Select Contact Properties",
+      "required": true,
+      "dependsOn": [],
+      "defaultValue": [
+        {
+          "label": "Email",
+          "value": "email"
+        },
+        {
+          "label": "First name",
+          "value": "firstname"
+        },
+        {
+          "label": "Last name",
+          "value": "lastname"
+        },
+        {
+          "label": "Company",
+          "value": "company"
+        },
+        {
+          "label": "Phone",
+          "value": "phone"
+        },
+        {
+          "label": "Job title",
+          "value": "jobtitle"
+        },
+        {
+          "label": "Lifecycle stage",
+          "value": "lifecyclestage"
+        }
+      ]
+    },
+    "selected_properties.email": {
+      "label": "Email",
+      "value": "email"
+    },
+    "selected_properties.phone": {
+      "label": "Phone",
+      "value": "phone"
+    },
+    "selected_properties.company": {
+      "label": "Company",
+      "value": "company"
+    },
+    "selected_properties.jobtitle": {
+      "label": "Job title",
+      "value": "jobtitle"
+    },
+    "selected_properties.lastname": {
+      "label": "Last name",
+      "value": "lastname"
+    },
+    "selected_properties.firstname": {
+      "label": "First name",
+      "value": "firstname"
+    },
+    "additional_properties_to_retrieve": {
+      "key": "additional_properties_to_retrieve",
+      "help": "Select the additional properties you want to retrieve",
+      "type": "string",
+      "label": "Additional properties",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "E.g., hs_object_id, createdate"
+    },
+    "selected_properties.lifecyclestage": {
+      "label": "Lifecycle stage",
+      "value": "lifecyclestage"
+    }
+  },
+  "inputFields": [
+    {
+      "key": "selected_properties",
+      "help": "Select the contact properties you want to include in this action. Email must be provided at runtime.",
+      "type": "multiselect",
+      "label": "Select Contact Properties",
+      "required": true,
+      "defaultValue": [
+        {
+          "label": "Email",
+          "value": "email"
+        },
+        {
+          "label": "First name",
+          "value": "firstname"
+        },
+        {
+          "label": "Last name",
+          "value": "lastname"
+        },
+        {
+          "label": "Company",
+          "value": "company"
+        },
+        {
+          "label": "Phone",
+          "value": "phone"
+        },
+        {
+          "label": "Job title",
+          "value": "jobtitle"
+        },
+        {
+          "label": "Lifecycle stage",
+          "value": "lifecyclestage"
+        }
+      ],
+      "optionsGenerator": "async function getOptions() { try { const resp = await axios.get('https://api.hubapi.com/properties/v2/contacts/properties', { headers: { 'Content-Type': 'application/json' } }); const fields = resp.data || []; return fields.map(f => ({ label: f.label || f.name, value: f.name, sample: f.name, type: f.type || f.fieldType || 'string', options: Array.isArray(f.options)? f.options.map(o=>({ label: o.label, value: o.value })) : [] } )).sort((a,b)=> (a.label||'').localeCompare(b.label||'')); } catch (err) { throw err; } };\n\nreturn await getOptions();"
+    },
+    {
+      "key": "contact_properties",
+      "help": "Enter values for each selected property. Email is required.",
+      "type": "input groups",
+      "label": "Contact Properties",
+      "fieldsGenerator": "async function generateFields() { try { const selected = context.inputData.selected_properties || []; if (!Array.isArray(selected) || selected.length === 0) { return [{ message: 'Please select at least one contact property above to configure the fields.' }]; } const resp = await axios.get('https://api.hubapi.com/properties/v2/contacts/properties', { headers: { 'Content-Type': 'application/json' } }); const properties = resp.data || []; const out = selected.map(name => { const meta = properties.find(p => p.name === name) || { name, label: name, type: 'string' }; const field = { key: meta.name, label: meta.label || meta.name, required: meta.name === 'email', help: meta.description || `Enter ${meta.label || meta.name}`, type: 'string', placeholder: '' }; // map types\n      if (meta.type === 'boolean') { field.type = 'boolean'; field.options = [{ label: 'Yes', value: true }, { label: 'No', value: false }]; }\n      else if (meta.type === 'number') { field.type = 'number'; field.placeholder = `Enter ${meta.label || meta.name}`; }\n      else if (meta.type === 'datetime' || meta.fieldType === 'date') { field.type = 'date'; field.placeholder = 'YYYY-MM-DD or ISO8601'; }\n      else if (meta.type === 'enumeration' || meta.fieldType === 'select') { field.type = 'dropdown'; field.options = Array.isArray(meta.options) ? meta.options.map(o => ({ label: o.label, value: o.value })) : []; }\n      else { field.type = 'string'; field.placeholder = `Enter ${meta.label || meta.name}`; }\n      return field; }); return out; } catch (err) { throw err; } };\n\nreturn await generateFields();"
+    },
+    {
+      "key": "additional_properties_to_retrieve",
+      "help": "Select the additional properties you want to retrieve",
+      "type": "string",
+      "label": "Additional properties",
+      "required": false,
+      "placeholder": "E.g., hs_object_id, createdate"
+    }
+  ]
+}

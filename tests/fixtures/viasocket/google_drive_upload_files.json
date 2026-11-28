@@ -1,0 +1,359 @@
+{
+  "steps": {
+    "root": [
+      "file_url",
+      "folder_id",
+      "file_name",
+      "convert_file",
+      "target_mime_type",
+      "permission",
+      "permission_role"
+    ]
+  },
+  "blocks": {
+    "file_url": {
+      "key": "file_url",
+      "help": "Public URL of the file to upload; it must open without signing in. To upload several files, enter comma-separated URLs: each becomes its own Drive file. Example: https://example.com/a.png, https://example.com/b.pdf. The file name comes from the download's Content-Disposition header, else the last part of the URL, unless one URL and a File Name are given. Max file size 50MB.",
+      "type": "string",
+      "label": "File URL",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "https://www.w3schools.com/w3images/team2.jpg, https://example.com/other.png"
+    },
+    "file_name": {
+      "key": "file_name",
+      "help": "Name for the uploaded file, with extension, e.g. report.pdf. Used only when a single URL is entered; with several URLs each file keeps the name taken from its URL or download header. Left empty, the name is taken from the URL.",
+      "type": "string",
+      "label": "File Name",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "dummy.pdf"
+    },
+    "folder_id": {
+      "key": "folder_id",
+      "help": "Folder to upload into: pick one, or enter a folder id (from Search Folder: the folder's id). Left empty, the files go to the root of My Drive.",
+      "type": "dropdown",
+      "label": "New Folder Location",
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter the folder id (from Search Folder: the folder's id).",
+      "canPaginate": true,
+      "placeholder": "Choose Folder",
+      "enableSearchApi": true,
+      "customInputLabel": "Enter the folder Id",
+      "customPlaceholder": "17kdPQe2jv4pya19mlECXhpcJxp_3xN2Y"
+    },
+    "permission": {
+      "key": "permission",
+      "help": "Select Yes to make every uploaded file accessible to anyone who has its link, with no sign-in needed, at the role chosen in File Permission Role. Left as No, the files stay private to the connected account.",
+      "type": "boolean",
+      "label": "Enable File Permission Role",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "customInputLabel": "Enter 'true' to enable the file permission role.",
+      "customPlaceholder": "true"
+    },
+    "convert_file": {
+      "key": "convert_file",
+      "help": "Select Yes to convert the upload to a Google Workspace format (Docs, Sheets or Slides); the format is chosen in Target MIME Type. Left as No, the file is stored as it is.",
+      "type": "boolean",
+      "label": "Convert a File",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "defaultValue": {
+        "label": "No",
+        "value": false
+      }
+    },
+    "permission_role": {
+      "key": "permission_role",
+      "help": "Access given to anyone with the link; used only when Enable File Permission Role is Yes. Left empty, Reader (view only) is applied.",
+      "type": "dropdown",
+      "label": "File Permission Role",
+      "options": [
+        {
+          "label": "Reader (View only)",
+          "value": "reader"
+        },
+        {
+          "label": "Writer (Edit access)",
+          "value": "writer"
+        },
+        {
+          "label": "Commenter (Add comments)",
+          "value": "commenter"
+        }
+      ],
+      "children": [
+        {
+          "label": "Reader (View only)",
+          "value": "reader"
+        },
+        {
+          "label": "Writer (Edit access)",
+          "value": "writer"
+        },
+        {
+          "label": "Commenter (Add comments)",
+          "value": "commenter"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "Choose File Role",
+      "customInputLabel": "Enter File Permission Role Identifier. Supported reader, writer, commenter",
+      "customPlaceholder": "reader",
+      "visibilityCondition": "context.inputData.permission === true"
+    },
+    "target_mime_type": {
+      "key": "target_mime_type",
+      "help": "Google format to convert into; required when Convert a File is Yes. The value is the full MIME type, e.g. application/vnd.google-apps.spreadsheet. Auto Detection skips the conversion and stores the file unchanged. The source file must be convertible to the chosen format (e.g. .xlsx or .csv for Google Sheets, .docx for Google Docs); otherwise Google returns an error for that URL.",
+      "type": "dropdown",
+      "label": "Target MIME Type",
+      "options": [
+        {
+          "label": "Auto Detection (no conversion, file stored as it is)",
+          "value": "auto"
+        },
+        {
+          "label": "Google Slides",
+          "value": "application/vnd.google-apps.presentation"
+        },
+        {
+          "label": "Google Sheets",
+          "value": "application/vnd.google-apps.spreadsheet"
+        },
+        {
+          "label": "Google Docs",
+          "value": "application/vnd.google-apps.document"
+        },
+        {
+          "label": "Google Video",
+          "value": "application/vnd.google-apps.vid"
+        },
+        {
+          "label": "Google Drawing",
+          "value": "application/vnd.google-apps.drawing"
+        },
+        {
+          "label": "Google Script",
+          "value": "application/vnd.google-apps.script"
+        }
+      ],
+      "children": [
+        {
+          "label": "Auto Detection (no conversion, file stored as it is)",
+          "value": "auto"
+        },
+        {
+          "label": "Google Slides",
+          "value": "application/vnd.google-apps.presentation"
+        },
+        {
+          "label": "Google Sheets",
+          "value": "application/vnd.google-apps.spreadsheet"
+        },
+        {
+          "label": "Google Docs",
+          "value": "application/vnd.google-apps.document"
+        },
+        {
+          "label": "Google Video",
+          "value": "application/vnd.google-apps.vid"
+        },
+        {
+          "label": "Google Drawing",
+          "value": "application/vnd.google-apps.drawing"
+        },
+        {
+          "label": "Google Script",
+          "value": "application/vnd.google-apps.script"
+        }
+      ],
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "Select target format",
+      "customInputLabel": "Enter Target MIME Type",
+      "customPlaceholder": "application/vnd.google-apps.spreadsheet",
+      "visibilityCondition": "context.inputData.convert_file === true"
+    }
+  },
+  "inputFields": [
+    {
+      "key": "file_url",
+      "help": "Public URL of the file to upload; it must open without signing in. To upload several files, enter comma-separated URLs: each becomes its own Drive file. Example: https://example.com/a.png, https://example.com/b.pdf. The file name comes from the download's Content-Disposition header, else the last part of the URL, unless one URL and a File Name are given. Max file size 50MB.",
+      "type": "string",
+      "label": "File URL",
+      "required": true,
+      "placeholder": "https://www.w3schools.com/w3images/team2.jpg, https://example.com/other.png"
+    },
+    {
+      "key": "folder_id",
+      "help": "Folder to upload into: pick one, or enter a folder id (from Search Folder: the folder's id). Left empty, the files go to the root of My Drive.",
+      "type": "dropdown",
+      "label": "New Folder Location",
+      "required": false,
+      "customHelp": "Enter the folder id (from Search Folder: the folder's id).",
+      "canPaginate": true,
+      "placeholder": "Choose Folder",
+      "enableSearchApi": true,
+      "customInputLabel": "Enter the folder Id",
+      "optionsGenerator": "try {\n  \nconst pageSize = 1000;\nconst pageToken = context?.paginateData?.['folder_id'];\nconst searchText =  __searchText;\nreturn await fetch_Folder(pageToken,searchText,pageSize)\n} catch (error) {\nawait errorComponent(error) \n}\n",
+      "customPlaceholder": "17kdPQe2jv4pya19mlECXhpcJxp_3xN2Y"
+    },
+    {
+      "key": "file_name",
+      "help": "Name for the uploaded file, with extension, e.g. report.pdf. Used only when a single URL is entered; with several URLs each file keeps the name taken from its URL or download header. Left empty, the name is taken from the URL.",
+      "type": "string",
+      "label": "File Name",
+      "required": false,
+      "placeholder": "dummy.pdf"
+    },
+    {
+      "key": "convert_file",
+      "help": "Select Yes to convert the upload to a Google Workspace format (Docs, Sheets or Slides); the format is chosen in Target MIME Type. Left as No, the file is stored as it is.",
+      "type": "boolean",
+      "label": "Convert a File",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "defaultValue": {
+        "label": "No",
+        "value": false
+      }
+    },
+    {
+      "key": "target_mime_type",
+      "help": "Google format to convert into; required when Convert a File is Yes. The value is the full MIME type, e.g. application/vnd.google-apps.spreadsheet. Auto Detection skips the conversion and stores the file unchanged. The source file must be convertible to the chosen format (e.g. .xlsx or .csv for Google Sheets, .docx for Google Docs); otherwise Google returns an error for that URL.",
+      "type": "dropdown",
+      "label": "Target MIME Type",
+      "options": [
+        {
+          "label": "Auto Detection (no conversion, file stored as it is)",
+          "value": "auto"
+        },
+        {
+          "label": "Google Slides",
+          "value": "application/vnd.google-apps.presentation"
+        },
+        {
+          "label": "Google Sheets",
+          "value": "application/vnd.google-apps.spreadsheet"
+        },
+        {
+          "label": "Google Docs",
+          "value": "application/vnd.google-apps.document"
+        },
+        {
+          "label": "Google Video",
+          "value": "application/vnd.google-apps.vid"
+        },
+        {
+          "label": "Google Drawing",
+          "value": "application/vnd.google-apps.drawing"
+        },
+        {
+          "label": "Google Script",
+          "value": "application/vnd.google-apps.script"
+        }
+      ],
+      "required": true,
+      "placeholder": "Select target format",
+      "customInputLabel": "Enter Target MIME Type",
+      "customPlaceholder": "application/vnd.google-apps.spreadsheet",
+      "visibilityCondition": "context.inputData.convert_file === true"
+    },
+    {
+      "key": "permission",
+      "help": "Select Yes to make every uploaded file accessible to anyone who has its link, with no sign-in needed, at the role chosen in File Permission Role. Left as No, the files stay private to the connected account.",
+      "type": "boolean",
+      "label": "Enable File Permission Role",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "customInputLabel": "Enter 'true' to enable the file permission role.",
+      "customPlaceholder": "true"
+    },
+    {
+      "key": "permission_role",
+      "help": "Access given to anyone with the link; used only when Enable File Permission Role is Yes. Left empty, Reader (view only) is applied.",
+      "type": "dropdown",
+      "label": "File Permission Role",
+      "options": [
+        {
+          "label": "Reader (View only)",
+          "value": "reader"
+        },
+        {
+          "label": "Writer (Edit access)",
+          "value": "writer"
+        },
+        {
+          "label": "Commenter (Add comments)",
+          "value": "commenter"
+        }
+      ],
+      "required": false,
+      "placeholder": "Choose File Role",
+      "customInputLabel": "Enter File Permission Role Identifier. Supported reader, writer, commenter",
+      "customPlaceholder": "reader",
+      "visibilityCondition": "context.inputData.permission === true"
+    }
+  ]
+}

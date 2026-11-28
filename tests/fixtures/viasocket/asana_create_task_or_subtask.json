@@ -1,0 +1,725 @@
+{
+  "steps": {
+    "root": [
+      "workspace",
+      "record_type",
+      "project",
+      "parent_project",
+      "parent_task_id",
+      "name",
+      "resource_subtype",
+      "approval_status",
+      "completed",
+      "description",
+      "assignee_email",
+      "due_date_type",
+      "due_on",
+      "due_at",
+      "start_date_type",
+      "start_on",
+      "start_at",
+      "followers",
+      "tag",
+      "selected_custom_fields",
+      "custom_field_values"
+    ],
+    "custom_field_values": []
+  },
+  "blocks": {
+    "tag": {
+      "key": "tag",
+      "help": "Select tags to apply to this task.",
+      "type": "multiselect",
+      "label": "Tags",
+      "required": false,
+      "dependsOn": [
+        "workspace"
+      ],
+      "customHelp": "Enter tag GIDs as an array. Use the List Tags action to get them.",
+      "customInputLabel": "Tag GIDs",
+      "customPlaceholder": "[\"1122334455667788\"]",
+      "visibilityCondition": "!!context?.inputData?.workspace && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id)"
+    },
+    "name": {
+      "key": "name",
+      "help": "Enter the name for the task or subtask.",
+      "type": "string",
+      "label": "Task Name",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "Review design mockups",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "due_at": {
+      "key": "due_at",
+      "help": "Enter the due date and time in ISO 8601 UTC format.",
+      "type": "string",
+      "label": "Due Date & Time",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "2026-04-30T17:00:00Z",
+      "visibilityCondition": "((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.due_date_type?.value ?? context?.inputData?.due_date_type) === 'date_time'"
+    },
+    "due_on": {
+      "key": "due_on",
+      "help": "Enter the due date in YYYY-MM-DD format.",
+      "type": "string",
+      "label": "Due Date",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "2026-04-30",
+      "visibilityCondition": "((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.due_date_type?.value ?? context?.inputData?.due_date_type) === 'date_only'"
+    },
+    "project": {
+      "key": "project",
+      "help": "Select the project this task will be added to.",
+      "type": "dropdown",
+      "label": "Project",
+      "required": true,
+      "dependsOn": [
+        "workspace"
+      ],
+      "customHelp": "Enter the project GID. Use the List Projects action to get it.",
+      "canPaginate": true,
+      "customInputLabel": "Project GID",
+      "customPlaceholder": "9876543210",
+      "visibilityCondition": "!!context?.inputData?.workspace && (context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task'"
+    },
+    "start_at": {
+      "key": "start_at",
+      "help": "Enter the start date and time in ISO 8601 UTC format. A due date and time must also be set.",
+      "type": "string",
+      "label": "Start Date & Time",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "2026-04-01T09:00:00Z",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) !== 'milestone' && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.start_date_type?.value ?? context?.inputData?.start_date_type) === 'date_time'"
+    },
+    "start_on": {
+      "key": "start_on",
+      "help": "Enter the start date in YYYY-MM-DD format. A due date must also be set.",
+      "type": "string",
+      "label": "Start Date",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "2026-04-01",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) !== 'milestone' && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.start_date_type?.value ?? context?.inputData?.start_date_type) === 'date_only'"
+    },
+    "completed": {
+      "key": "completed",
+      "help": "Select Yes to mark this task as complete upon creation. Defaults to No.",
+      "type": "boolean",
+      "label": "Mark as Complete",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter true to mark complete, or false to leave incomplete.",
+      "customInputLabel": "Mark as Complete",
+      "customPlaceholder": "false",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "followers": {
+      "key": "followers",
+      "help": "Enter email addresses of users to follow this task, separated by commas.",
+      "type": "string",
+      "label": "Followers",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "alice@company.com, bob@company.com",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "workspace": {
+      "key": "workspace",
+      "help": "Select the workspace where the task will be created.",
+      "type": "dropdown",
+      "label": "Workspace",
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "Enter the workspace GID. Use the List Workspaces action to get it.",
+      "canPaginate": true,
+      "customInputLabel": "Workspace GID",
+      "customPlaceholder": "1234567890"
+    },
+    "description": {
+      "key": "description",
+      "help": "Enter the task description. HTML formatting is detected automatically — send plain text or HTML markup.",
+      "type": "string",
+      "label": "Description",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "This task involves reviewing the latest design mockups.",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "record_type": {
+      "key": "record_type",
+      "help": "Select whether to create a standalone task or a subtask under a parent task.",
+      "type": "dropdown",
+      "label": "What Do You Want to Create?",
+      "options": [
+        {
+          "label": "Task",
+          "value": "task"
+        },
+        {
+          "label": "Subtask",
+          "value": "subtask"
+        }
+      ],
+      "children": [
+        {
+          "label": "Task",
+          "value": "task"
+        },
+        {
+          "label": "Subtask",
+          "value": "subtask"
+        }
+      ],
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "Enter task for a standalone task, or subtask to nest it under a parent task.",
+      "customInputLabel": "Record Type",
+      "customPlaceholder": "task",
+      "visibilityCondition": "!!context?.inputData?.workspace"
+    },
+    "due_date_type": {
+      "key": "due_date_type",
+      "help": "Select whether to set a date-only due date or a due date with a specific time.",
+      "type": "dropdown",
+      "label": "Due Date Type",
+      "options": [
+        {
+          "label": "Date Only",
+          "value": "date_only"
+        },
+        {
+          "label": "Date & Time",
+          "value": "date_time"
+        }
+      ],
+      "children": [
+        {
+          "label": "Date Only",
+          "value": "date_only"
+        },
+        {
+          "label": "Date & Time",
+          "value": "date_time"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter date_only for YYYY-MM-DD format, or date_time for ISO 8601 UTC format.",
+      "customInputLabel": "Due Date Type",
+      "customPlaceholder": "date_only",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "assignee_email": {
+      "key": "assignee_email",
+      "help": "Enter the email address of the user to assign this task to.",
+      "type": "string",
+      "label": "Assignee Email",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "john.doe@company.com",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "parent_project": {
+      "key": "parent_project",
+      "help": "Select the project that contains the parent task.",
+      "type": "dropdown",
+      "label": "Parent Task's Project",
+      "required": false,
+      "dependsOn": [
+        "workspace"
+      ],
+      "customHelp": "Enter the project GID. Use the List Projects action to get it.",
+      "canPaginate": true,
+      "customInputLabel": "Project GID",
+      "customPlaceholder": "9876543210",
+      "visibilityCondition": "!!context?.inputData?.workspace && (context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'subtask'"
+    },
+    "parent_task_id": {
+      "key": "parent_task_id",
+      "help": "Select the parent task this subtask will be nested under. If the parent task GID is coming from a trigger step, map it directly.",
+      "type": "dropdown",
+      "label": "Parent Task",
+      "required": true,
+      "dependsOn": [
+        "parent_project"
+      ],
+      "customHelp": "Enter the parent task GID. Use the List Tasks action to get it.",
+      "canPaginate": true,
+      "enableSearchApi": true,
+      "customInputLabel": "Parent Task GID",
+      "customPlaceholder": "1213759005968460",
+      "visibilityCondition": "!!context?.inputData?.workspace && (context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'subtask'"
+    },
+    "approval_status": {
+      "key": "approval_status",
+      "help": "Select the initial approval status. Approved, Rejected, and Changes Requested all mark the task as complete.",
+      "type": "dropdown",
+      "label": "Approval Status",
+      "options": [
+        {
+          "label": "Pending",
+          "value": "pending"
+        },
+        {
+          "label": "Approved",
+          "value": "approved"
+        },
+        {
+          "label": "Rejected",
+          "value": "rejected"
+        },
+        {
+          "label": "Changes Requested",
+          "value": "changes_requested"
+        }
+      ],
+      "children": [
+        {
+          "label": "Pending",
+          "value": "pending"
+        },
+        {
+          "label": "Approved",
+          "value": "approved"
+        },
+        {
+          "label": "Rejected",
+          "value": "rejected"
+        },
+        {
+          "label": "Changes Requested",
+          "value": "changes_requested"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter pending, approved, rejected, or changes_requested.",
+      "customInputLabel": "Approval Status",
+      "customPlaceholder": "pending",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) === 'approval'"
+    },
+    "start_date_type": {
+      "key": "start_date_type",
+      "help": "Select whether to set a date-only start date or a start date with a specific time. Not available for Milestones.",
+      "type": "dropdown",
+      "label": "Start Date Type",
+      "options": [
+        {
+          "label": "Date Only",
+          "value": "date_only"
+        },
+        {
+          "label": "Date & Time",
+          "value": "date_time"
+        }
+      ],
+      "children": [
+        {
+          "label": "Date Only",
+          "value": "date_only"
+        },
+        {
+          "label": "Date & Time",
+          "value": "date_time"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter date_only for YYYY-MM-DD format, or date_time for ISO 8601 UTC format.",
+      "customInputLabel": "Start Date Type",
+      "customPlaceholder": "date_only",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) !== 'milestone' && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id)"
+    },
+    "resource_subtype": {
+      "key": "resource_subtype",
+      "help": "Select the task type. Defaults to Default Task. Milestone tasks cannot have a start date.",
+      "type": "dropdown",
+      "label": "Task Type",
+      "options": [
+        {
+          "label": "Default Task",
+          "value": "default_task"
+        },
+        {
+          "label": "Milestone",
+          "value": "milestone"
+        },
+        {
+          "label": "Approval",
+          "value": "approval"
+        }
+      ],
+      "children": [
+        {
+          "label": "Default Task",
+          "value": "default_task"
+        },
+        {
+          "label": "Milestone",
+          "value": "milestone"
+        },
+        {
+          "label": "Approval",
+          "value": "approval"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter default_task, milestone, or approval.",
+      "customInputLabel": "Task Type",
+      "customPlaceholder": "default_task",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    "custom_field_values": {
+      "key": "custom_field_values",
+      "help": "Fill in the values for each custom field you selected above.",
+      "type": "input groups",
+      "label": "Custom Field Values",
+      "required": false,
+      "dependsOn": [
+        "selected_custom_fields",
+        "workspace"
+      ],
+      "fieldsGenerator": "try {\n  const selected = context?.inputData?.selected_custom_fields || [];\n  if (!Array.isArray(selected) || !selected.length) {\n    return [{ message: 'Please select at least one custom field above.' }];\n  }\n  const response = await axios.request({\n    method: 'get',\n    url: `https://app.asana.com/api/1.0/workspaces/${context?.inputData?.workspace}/custom_fields`,\n    params: {\n      limit: 100,\n      opt_fields: 'gid,name,resource_subtype,type,enum_options,enum_options.gid,enum_options.name,enum_options.enabled'\n    },\n    maxBodyLength: Infinity\n  });\n  const allFields = response?.data?.data || [];\n  const selectedGids = selected.map(s => (typeof s === 'object' ? s?.value : s));\n  const matchedFields = allFields.filter(f => selectedGids.includes(f?.gid));\n  return matchedFields.map(f => {\n    const fieldType = f?.resource_subtype || f?.type;\n    if (fieldType === 'enum') {\n      return { key: f?.gid, label: f?.name, type: 'dropdown', required: false, help: `Select a value for the '${f?.name}' field.`, options: (f?.enum_options || []).filter(o => o?.enabled !== false).map(o => ({ label: o?.name, value: o?.gid })) };\n    }\n    if (fieldType === 'multi_enum') {\n      return { key: f?.gid, label: f?.name, type: 'multiselect', required: false, help: `Select one or more values for the '${f?.name}' field.`, options: (f?.enum_options || []).filter(o => o?.enabled !== false).map(o => ({ label: o?.name, value: o?.gid })) };\n    }\n    if (fieldType === 'number') {\n      return { key: f?.gid, label: f?.name, type: 'number', required: false, help: `Enter a number for the '${f?.name}' field.`, placeholder: '10' };\n    }\n    if (fieldType === 'date') {\n      return { key: f?.gid, label: f?.name, type: 'string', required: false, help: `Enter a date for the '${f?.name}' field in YYYY-MM-DD format.`, placeholder: '2026-04-30' };\n    }\n    if (fieldType === 'people') {\n      return { key: f?.gid, label: f?.name, type: 'string', required: false, help: `Enter the email address of the user for the '${f?.name}' field.`, placeholder: 'john.doe@company.com' };\n    }\n    return { key: f?.gid, label: f?.name, type: 'string', required: false, help: `Enter a value for the '${f?.name}' field.`, placeholder: `value for ${f?.name}` };\n  });\n} catch (error) {\n  await errorComponent(error);\n}",
+      "visibilityCondition": "context?.inputData?.selected_custom_fields && context?.inputData?.selected_custom_fields.length > 0"
+    },
+    "selected_custom_fields": {
+      "key": "selected_custom_fields",
+      "help": "Select the custom fields you want to set values for on this task. Only custom fields available in the selected workspace are shown. Leave empty to skip custom fields.",
+      "type": "multiselect",
+      "label": "Custom Fields to Fill",
+      "required": false,
+      "dependsOn": [
+        "workspace.value",
+        "workspace"
+      ],
+      "customHelp": "Enter the custom field GID. In Asana, go to project settings → Custom Fields → the GID is in the field's URL.",
+      "placeholder": "Select Custom Fields",
+      "customInputLabel": "Custom Field ID",
+      "customPlaceholder": "1213728195239482",
+      "visibilityCondition": "context?.inputData?.workspace && (context?.inputData?.record_type === 'task' ? context?.inputData?.project : context?.inputData?.parent_task_id)"
+    }
+  },
+  "inputFields": [
+    {
+      "key": "workspace",
+      "help": "Select the workspace where the task will be created.",
+      "type": "dropdown",
+      "label": "Workspace",
+      "required": true,
+      "customHelp": "Enter the workspace GID. Use the List Workspaces action to get it.",
+      "canPaginate": true,
+      "customInputLabel": "Workspace GID",
+      "optionsGenerator": "try {\n  return await list_workspace(20, context?.paginateData?.['workspace']);\n} catch (error) {\n  await errorComponent(error);\n}",
+      "customPlaceholder": "1234567890"
+    },
+    {
+      "key": "record_type",
+      "help": "Select whether to create a standalone task or a subtask under a parent task.",
+      "type": "dropdown",
+      "label": "What Do You Want to Create?",
+      "options": [
+        {
+          "label": "Task",
+          "value": "task"
+        },
+        {
+          "label": "Subtask",
+          "value": "subtask"
+        }
+      ],
+      "required": true,
+      "customHelp": "Enter task for a standalone task, or subtask to nest it under a parent task.",
+      "customInputLabel": "Record Type",
+      "customPlaceholder": "task",
+      "visibilityCondition": "!!context?.inputData?.workspace"
+    },
+    {
+      "key": "project",
+      "help": "Select the project this task will be added to.",
+      "type": "dropdown",
+      "label": "Project",
+      "required": true,
+      "customHelp": "Enter the project GID. Use the List Projects action to get it.",
+      "canPaginate": true,
+      "customInputLabel": "Project GID",
+      "optionsGenerator": "try {\n  return await list_project(20, context?.paginateData?.['project'], context?.inputData?.workspace);\n} catch (error) {\n  await errorComponent(error);\n}",
+      "customPlaceholder": "9876543210",
+      "visibilityCondition": "!!context?.inputData?.workspace && (context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task'"
+    },
+    {
+      "key": "parent_project",
+      "help": "Select the project that contains the parent task.",
+      "type": "dropdown",
+      "label": "Parent Task's Project",
+      "required": false,
+      "customHelp": "Enter the project GID. Use the List Projects action to get it.",
+      "canPaginate": true,
+      "customInputLabel": "Project GID",
+      "optionsGenerator": "try {\n  return await list_project(20, context?.paginateData?.['parent_project'], context?.inputData?.workspace);\n} catch (error) {\n  await errorComponent(error);\n}",
+      "customPlaceholder": "9876543210",
+      "visibilityCondition": "!!context?.inputData?.workspace && (context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'subtask'"
+    },
+    {
+      "key": "parent_task_id",
+      "help": "Select the parent task this subtask will be nested under. If the parent task GID is coming from a trigger step, map it directly.",
+      "type": "dropdown",
+      "label": "Parent Task",
+      "required": true,
+      "customHelp": "Enter the parent task GID. Use the List Tasks action to get it.",
+      "canPaginate": true,
+      "enableSearchApi": true,
+      "customInputLabel": "Parent Task GID",
+      "optionsGenerator": "try {\n  return await list_Task(20, context?.paginateData?.['parent_task_id'], context?.inputData?.parent_project, __searchText);\n} catch (error) {\n  await errorComponent(error);\n}",
+      "customPlaceholder": "1213759005968460",
+      "visibilityCondition": "!!context?.inputData?.workspace && (context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'subtask'"
+    },
+    {
+      "key": "name",
+      "help": "Enter the name for the task or subtask.",
+      "type": "string",
+      "label": "Task Name",
+      "required": true,
+      "placeholder": "Review design mockups",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "resource_subtype",
+      "help": "Select the task type. Defaults to Default Task. Milestone tasks cannot have a start date.",
+      "type": "dropdown",
+      "label": "Task Type",
+      "options": [
+        {
+          "label": "Default Task",
+          "value": "default_task"
+        },
+        {
+          "label": "Milestone",
+          "value": "milestone"
+        },
+        {
+          "label": "Approval",
+          "value": "approval"
+        }
+      ],
+      "required": false,
+      "customHelp": "Enter default_task, milestone, or approval.",
+      "customInputLabel": "Task Type",
+      "customPlaceholder": "default_task",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "approval_status",
+      "help": "Select the initial approval status. Approved, Rejected, and Changes Requested all mark the task as complete.",
+      "type": "dropdown",
+      "label": "Approval Status",
+      "options": [
+        {
+          "label": "Pending",
+          "value": "pending"
+        },
+        {
+          "label": "Approved",
+          "value": "approved"
+        },
+        {
+          "label": "Rejected",
+          "value": "rejected"
+        },
+        {
+          "label": "Changes Requested",
+          "value": "changes_requested"
+        }
+      ],
+      "required": false,
+      "customHelp": "Enter pending, approved, rejected, or changes_requested.",
+      "customInputLabel": "Approval Status",
+      "customPlaceholder": "pending",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) === 'approval'"
+    },
+    {
+      "key": "completed",
+      "help": "Select Yes to mark this task as complete upon creation. Defaults to No.",
+      "type": "boolean",
+      "label": "Mark as Complete",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "customHelp": "Enter true to mark complete, or false to leave incomplete.",
+      "customInputLabel": "Mark as Complete",
+      "customPlaceholder": "false",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "description",
+      "help": "Enter the task description. HTML formatting is detected automatically — send plain text or HTML markup.",
+      "type": "string",
+      "label": "Description",
+      "required": false,
+      "placeholder": "This task involves reviewing the latest design mockups.",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "assignee_email",
+      "help": "Enter the email address of the user to assign this task to.",
+      "type": "string",
+      "label": "Assignee Email",
+      "required": false,
+      "placeholder": "john.doe@company.com",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "due_date_type",
+      "help": "Select whether to set a date-only due date or a due date with a specific time.",
+      "type": "dropdown",
+      "label": "Due Date Type",
+      "options": [
+        {
+          "label": "Date Only",
+          "value": "date_only"
+        },
+        {
+          "label": "Date & Time",
+          "value": "date_time"
+        }
+      ],
+      "required": false,
+      "customHelp": "Enter date_only for YYYY-MM-DD format, or date_time for ISO 8601 UTC format.",
+      "customInputLabel": "Due Date Type",
+      "customPlaceholder": "date_only",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "due_on",
+      "help": "Enter the due date in YYYY-MM-DD format.",
+      "type": "string",
+      "label": "Due Date",
+      "required": false,
+      "placeholder": "2026-04-30",
+      "visibilityCondition": "((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.due_date_type?.value ?? context?.inputData?.due_date_type) === 'date_only'"
+    },
+    {
+      "key": "due_at",
+      "help": "Enter the due date and time in ISO 8601 UTC format.",
+      "type": "string",
+      "label": "Due Date & Time",
+      "required": false,
+      "placeholder": "2026-04-30T17:00:00Z",
+      "visibilityCondition": "((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.due_date_type?.value ?? context?.inputData?.due_date_type) === 'date_time'"
+    },
+    {
+      "key": "start_date_type",
+      "help": "Select whether to set a date-only start date or a start date with a specific time. Not available for Milestones.",
+      "type": "dropdown",
+      "label": "Start Date Type",
+      "options": [
+        {
+          "label": "Date Only",
+          "value": "date_only"
+        },
+        {
+          "label": "Date & Time",
+          "value": "date_time"
+        }
+      ],
+      "required": false,
+      "customHelp": "Enter date_only for YYYY-MM-DD format, or date_time for ISO 8601 UTC format.",
+      "customInputLabel": "Start Date Type",
+      "customPlaceholder": "date_only",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) !== 'milestone' && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id)"
+    },
+    {
+      "key": "start_on",
+      "help": "Enter the start date in YYYY-MM-DD format. A due date must also be set.",
+      "type": "string",
+      "label": "Start Date",
+      "required": false,
+      "placeholder": "2026-04-01",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) !== 'milestone' && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.start_date_type?.value ?? context?.inputData?.start_date_type) === 'date_only'"
+    },
+    {
+      "key": "start_at",
+      "help": "Enter the start date and time in ISO 8601 UTC format. A due date and time must also be set.",
+      "type": "string",
+      "label": "Start Date & Time",
+      "required": false,
+      "placeholder": "2026-04-01T09:00:00Z",
+      "visibilityCondition": "(context?.inputData?.resource_subtype?.value ?? context?.inputData?.resource_subtype) !== 'milestone' && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id) && (context?.inputData?.start_date_type?.value ?? context?.inputData?.start_date_type) === 'date_time'"
+    },
+    {
+      "key": "followers",
+      "help": "Enter email addresses of users to follow this task, separated by commas.",
+      "type": "string",
+      "label": "Followers",
+      "required": false,
+      "placeholder": "alice@company.com, bob@company.com",
+      "visibilityCondition": "(context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id"
+    },
+    {
+      "key": "tag",
+      "help": "Select tags to apply to this task.",
+      "type": "multiselect",
+      "label": "Tags",
+      "required": false,
+      "customHelp": "Enter tag GIDs as an array. Use the List Tags action to get them.",
+      "customInputLabel": "Tag GIDs",
+      "optionsGenerator": "try {\n  return await list_tags_with_whileloop(50, context?.inputData?.workspace);\n} catch (error) {\n  await errorComponent(error);\n}",
+      "customPlaceholder": "[\"1122334455667788\"]",
+      "visibilityCondition": "!!context?.inputData?.workspace && ((context?.inputData?.record_type?.value ?? context?.inputData?.record_type) === 'task' ? !!context?.inputData?.project : !!context?.inputData?.parent_task_id)"
+    },
+    {
+      "key": "selected_custom_fields",
+      "help": "Select the custom fields you want to set values for on this task. Only custom fields available in the selected workspace are shown. Leave empty to skip custom fields.",
+      "type": "multiselect",
+      "label": "Custom Fields to Fill",
+      "required": false,
+      "customHelp": "Enter the custom field GID. In Asana, go to project settings → Custom Fields → the GID is in the field's URL.",
+      "placeholder": "Select Custom Fields",
+      "customInputLabel": "Custom Field ID",
+      "optionsGenerator": "try {\n  const workspaceId = context?.inputData?.workspace?.value ?? context?.inputData?.workspace;\n  return await list_custom_field(100, workspaceId);\n} catch (error) {\n  await errorComponent(error);\n}",
+      "customPlaceholder": "1213728195239482",
+      "visibilityCondition": "context?.inputData?.workspace && (context?.inputData?.record_type === 'task' ? context?.inputData?.project : context?.inputData?.parent_task_id)"
+    },
+    {
+      "key": "custom_field_values",
+      "help": "Fill in the values for each custom field you selected above.",
+      "type": "input groups",
+      "label": "Custom Field Values",
+      "required": false,
+      "fieldsGenerator": "try {\n  const selected = context?.inputData?.selected_custom_fields || [];\n  if (!Array.isArray(selected) || !selected.length) {\n    return [{ message: 'Please select at least one custom field above.' }];\n  }\n  const response = await axios.request({\n    method: 'get',\n    url: `https://app.asana.com/api/1.0/workspaces/${context?.inputData?.workspace}/custom_fields`,\n    params: {\n      limit: 100,\n      opt_fields: 'gid,name,resource_subtype,type,enum_options,enum_options.gid,enum_options.name,enum_options.enabled'\n    },\n    maxBodyLength: Infinity\n  });\n  const allFields = response?.data?.data || [];\n  const selectedGids = selected.map(s => (typeof s === 'object' ? s?.value : s));\n  const matchedFields = allFields.filter(f => selectedGids.includes(f?.gid));\n  return matchedFields.map(f => {\n    const fieldType = f?.resource_subtype || f?.type;\n    if (fieldType === 'enum') {\n      return { key: f?.gid, label: f?.name, type: 'dropdown', required: false, help: `Select a value for the '${f?.name}' field.`, options: (f?.enum_options || []).filter(o => o?.enabled !== false).map(o => ({ label: o?.name, value: o?.gid })) };\n    }\n    if (fieldType === 'multi_enum') {\n      return { key: f?.gid, label: f?.name, type: 'multiselect', required: false, help: `Select one or more values for the '${f?.name}' field.`, options: (f?.enum_options || []).filter(o => o?.enabled !== false).map(o => ({ label: o?.name, value: o?.gid })) };\n    }\n    if (fieldType === 'number') {\n      return { key: f?.gid, label: f?.name, type: 'number', required: false, help: `Enter a number for the '${f?.name}' field.`, placeholder: '10' };\n    }\n    if (fieldType === 'date') {\n      return { key: f?.gid, label: f?.name, type: 'string', required: false, help: `Enter a date for the '${f?.name}' field in YYYY-MM-DD format.`, placeholder: '2026-04-30' };\n    }\n    if (fieldType === 'people') {\n      return { key: f?.gid, label: f?.name, type: 'string', required: false, help: `Enter the email address of the user for the '${f?.name}' field.`, placeholder: 'john.doe@company.com' };\n    }\n    return { key: f?.gid, label: f?.name, type: 'string', required: false, help: `Enter a value for the '${f?.name}' field.`, placeholder: `value for ${f?.name}` };\n  });\n} catch (error) {\n  await errorComponent(error);\n}",
+      "visibilityCondition": "context?.inputData?.selected_custom_fields && context?.inputData?.selected_custom_fields.length > 0"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "steps": {
+    "root": ["destination", "text", "help_note"],
+    "destination": ["destination.messageto", "destination.channel_id"]
+  },
+  "blocks": {
+    "destination": {
+      "key": "destination",
+      "type": "input groups",
+      "label": "Destination"
+    },
+    "destination.messageto": {
+      "key": "destination.messageto",
+      "type": "dropdown",
+      "label": "Send Message To",
+      "required": true,
+      "placeholder": "type",
+      "options": [
+        {"label": "Channel", "value": "channel"},
+        {"label": "User", "value": "user"}
+      ]
+    },
+    "destination.channel_id": {
+      "key": "destination.channel_id",
+      "type": "multiselect",
+      "label": "Channels",
+      "required": true,
+      "visibilityCondition": "context?.inputData?.destination?.messageto === 'channel'"
+    },
+    "text": {
+      "key": "text",
+      "type": "markdown",
+      "label": "Message",
+      "required": true,
+      "placeholder": "Hello"
+    },
+    "help_note": {
+      "key": "help_note",
+      "type": "help",
+      "help": "Not an input"
+    }
+  }
+}

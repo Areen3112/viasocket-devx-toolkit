@@ -1,0 +1,683 @@
+{
+  "steps": {
+    "root": [
+      "destination",
+      "markdown_content",
+      "buttons",
+      "schedule_type",
+      "delay_value",
+      "post_at",
+      "bot_details",
+      "preview"
+    ],
+    "buttons": [
+      "buttons.ODT3W"
+    ],
+    "preview": [
+      "preview.unfurl_links",
+      "preview.unfurl_media"
+    ],
+    "bot_details": [
+      "bot_details.bot_name",
+      "bot_details.icon_type",
+      "bot_details.emoji",
+      "bot_details.url"
+    ],
+    "destination": [
+      "destination.messageto",
+      "destination.thread_channel_id",
+      "destination.channel_id",
+      "destination.userId",
+      "destination.thread_ts",
+      "destination.tagged_users",
+      "destination.reply_broadcast"
+    ],
+    "buttons.ODT3W": [
+      "buttons.ODT3W.key",
+      "buttons.ODT3W.value"
+    ]
+  },
+  "blocks": {
+    "buttons": {
+      "key": "buttons",
+      "help": "Optional link buttons under the message. Each entry is one button: the key is the button label, the value is the URL it opens (e.g. Open Ticket = https://example.com/t/1). Buttons are styled alternately green and red in the order given. Leave empty for no buttons.",
+      "type": "dictionary",
+      "label": "Action Buttons",
+      "required": false,
+      "template": {
+        "key": {
+          "help": "Button label shown to the reader, e.g. Open Ticket. The first letter is capitalised.",
+          "type": "string",
+          "placeholder": "Click Me"
+        },
+        "value": {
+          "help": "Full URL the button opens, starting with https://.",
+          "type": "string",
+          "placeholder": "https://www.example.com"
+        }
+      },
+      "dependsOn": []
+    },
+    "post_at": {
+      "key": "post_at",
+      "help": "When to send, as YYYY-MM-DD HH:mm in 24-hour India Standard Time (UTC+5:30), e.g. 2026-02-05 18:07. Slack rejects times in the past or too far ahead.",
+      "type": "string",
+      "label": "At",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "2026-02-05 18:07",
+      "visibilityCondition": "context?.inputData?.schedule_type === 'datetime'"
+    },
+    "preview": {
+      "key": "preview",
+      "type": "input groups",
+      "label": "Preview",
+      "dependsOn": []
+    },
+    "bot_details": {
+      "key": "bot_details",
+      "type": "input groups",
+      "label": "Bot Details",
+      "dependsOn": []
+    },
+    "delay_value": {
+      "key": "delay_value",
+      "help": "Whole minutes from now to wait before the message is sent, e.g. 10. Must be greater than 0.",
+      "type": "number",
+      "label": "Delay (in minutes)",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "10",
+      "visibilityCondition": "context?.inputData?.schedule_type === 'delay'"
+    },
+    "destination": {
+      "key": "destination",
+      "type": "input groups",
+      "label": "",
+      "dependsOn": []
+    },
+    "buttons.ODT3W": {
+      "type": "dictionary"
+    },
+    "schedule_type": {
+      "key": "schedule_type",
+      "help": "Leave empty to send immediately. Specific Date & Time sends at the time you enter in the At field; Delay sends that many minutes from now. A scheduled message is queued in Slack and the response carries a scheduled_message_id instead of the sent message.",
+      "type": "dropdown",
+      "label": "Schedule With",
+      "options": [
+        {
+          "label": "Specific Date & Time",
+          "value": "datetime"
+        },
+        {
+          "label": "Delay",
+          "value": "delay"
+        }
+      ],
+      "children": [
+        {
+          "label": "Specific Date & Time",
+          "value": "datetime"
+        },
+        {
+          "label": "Delay",
+          "value": "delay"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "Select"
+    },
+    "bot_details.url": {
+      "key": "bot_details.url",
+      "help": "Public image URL for the sender's icon, e.g. https://example.com/logo.png. Defaults to the viaSocket logo if left blank.",
+      "type": "string",
+      "label": "Icon Image URL",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "https://stuff.thingsofbrand.com/viasocket.com/images/imgf_logo-2.png",
+      "visibilityCondition": "context.inputData.bot_details.icon_type === 'url'"
+    },
+    "markdown_content": {
+      "key": "markdown_content",
+      "help": "The message text, sent as given. Slack formatting works: *bold*, _italic_, ~strike~, `code`, links as <https://example.com|link text>, and a mention as <@USER_ID>. Plain text is fine.",
+      "type": "markdown",
+      "label": "With message",
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "Type your message here...",
+      "visibilityCondition": "context?.inputData?.destination?.channel_id || context?.inputData?.destination?.thread_ts || context?.inputData?.destination?.userId"
+    },
+    "bot_details.emoji": {
+      "key": "bot_details.emoji",
+      "help": "Paste the emoji short code that will be used as the bot's icon, e.g., :smile:. You can find emojis code [here](https://www.webfx.com/tools/emoji-cheat-sheet/). Without a code the default viaSocket logo is used.",
+      "type": "string",
+      "label": "Emoji Code",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": ":smile:",
+      "visibilityCondition": "context.inputData.bot_details.icon_type === 'emoji'"
+    },
+    "buttons.ODT3W.key": {
+      "key": "buttons.ODT3W.key",
+      "help": "Button label shown to the reader, e.g. Open Ticket. The first letter is capitalised.",
+      "type": "string",
+      "placeholder": "Click Me"
+    },
+    "destination.userId": {
+      "key": "destination.userId",
+      "help": "One or more people to message directly. The same message is sent to each user as a direct message from the bot. The Also notify field is ignored in this mode.",
+      "type": "multiselect",
+      "label": "Users",
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "Enter Slack user IDs separated by commas, e.g. U0A6THCVAH1, U082S1U4DDL. To find a user ID, use Get all Channel Members: the member's id.",
+      "placeholder": "select user",
+      "customInputLabel": "Enter User Id",
+      "customPlaceholder": "[\"43446456\", \"345345646\"]",
+      "visibilityCondition": "context?.inputData?.destination?.messageto === \"user\""
+    },
+    "buttons.ODT3W.value": {
+      "key": "buttons.ODT3W.value",
+      "help": "Full URL the button opens, starting with https://.",
+      "type": "string",
+      "placeholder": "https://www.example.com"
+    },
+    "bot_details.bot_name": {
+      "key": "bot_details.bot_name",
+      "help": "Name shown as the sender. Defaults to viaSocket if left blank.",
+      "type": "string",
+      "label": "Display Name",
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "viaSocket"
+    },
+    "preview.unfurl_links": {
+      "key": "preview.unfurl_links",
+      "help": "Expand URLs in the message as preview cards. Leave empty to use Slack's default.",
+      "type": "dropdown",
+      "label": "Show Link Preview",
+      "options": [
+        {
+          "label": "Yes, show link previews",
+          "value": true
+        },
+        {
+          "label": "No, keep message clean",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes, show link previews",
+          "value": true
+        },
+        {
+          "label": "No, keep message clean",
+          "value": false
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "Select"
+    },
+    "preview.unfurl_media": {
+      "key": "preview.unfurl_media",
+      "help": "Show images, videos and GIFs from links inline in the message. Leave empty to use Slack's default.",
+      "type": "dropdown",
+      "label": "Show Media Preview",
+      "options": [
+        {
+          "label": "Yes, show media inline",
+          "value": true
+        },
+        {
+          "label": "No, show only the URL",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes, show media inline",
+          "value": true
+        },
+        {
+          "label": "No, show only the URL",
+          "value": false
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "Select"
+    },
+    "bot_details.icon_type": {
+      "key": "bot_details.icon_type",
+      "help": "Choose how to set the sender's icon: an emoji code or an image URL. Leave empty to use the default viaSocket logo.",
+      "type": "dropdown",
+      "label": "Custom Icon Type",
+      "options": [
+        {
+          "label": "Emoji",
+          "value": "emoji"
+        },
+        {
+          "label": "Image URL",
+          "value": "url"
+        }
+      ],
+      "children": [
+        {
+          "label": "Emoji",
+          "value": "emoji"
+        },
+        {
+          "label": "Image URL",
+          "value": "url"
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "Select"
+    },
+    "destination.messageto": {
+      "key": "destination.messageto",
+      "help": "Where the message goes: a channel (one or more), a direct message to each selected user, or a reply inside an existing thread. Defaults to Channel.",
+      "type": "dropdown",
+      "label": "Send Message To ",
+      "options": [
+        {
+          "label": "Channel",
+          "value": "channel"
+        },
+        {
+          "label": "User (direct message)",
+          "value": "user"
+        },
+        {
+          "label": "Thread as reply",
+          "value": "thread"
+        }
+      ],
+      "children": [
+        {
+          "label": "Channel",
+          "value": "channel"
+        },
+        {
+          "label": "User (direct message)",
+          "value": "user"
+        },
+        {
+          "label": "Thread as reply",
+          "value": "thread"
+        }
+      ],
+      "required": true,
+      "dependsOn": [],
+      "placeholder": "type",
+      "defaultValue": {
+        "label": "Channel",
+        "value": "channel"
+      }
+    },
+    "destination.thread_ts": {
+      "key": "destination.thread_ts",
+      "help": "The message to reply to. Select one from the list, or enter its message ID (the ts value, e.g. 1774073738.822629). The reply is posted inside that message's thread.",
+      "type": "dropdown",
+      "label": "Thread",
+      "required": true,
+      "dependsOn": [
+        "destination.thread_channel_id"
+      ],
+      "customHelp": "Enter the message ID (ts), e.g. 1774073738.822629. To find it, use Get Messages from Slack: the message's ts.",
+      "canPaginate": false,
+      "customInputLabel": "Message Id",
+      "customPlaceholder": "1774073738.822629",
+      "visibilityCondition": "context?.inputData?.destination?.thread_channel_id"
+    },
+    "destination.channel_id": {
+      "key": "destination.channel_id",
+      "help": "One or more channels to post to. Select from the list, or enter channel names (with or without #) or channel IDs. The same message is posted to each channel, one after another; a name that matches no channel stops the run with an error.",
+      "type": "multiselect",
+      "label": "Channels",
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "Enter channel names or IDs separated by commas (e.g. general, #random, C082ACF6XQQ). Names are matched ignoring case. To find a channel ID, use List all Public Channels: the channel's id (List all Private Channels for private ones).",
+      "placeholder": "Select Channel",
+      "customInputLabel": "Channel IDs",
+      "customPlaceholder": "[\"C082ACF6XQQ\",\"C082WLRJLAA\"]",
+      "visibilityCondition": "context?.inputData?.destination?.messageto === \"channel\""
+    },
+    "destination.tagged_users": {
+      "key": "destination.tagged_users",
+      "help": "People to mention at the top of the message, each as @name followed by a blank line. Pick Everyone in the channel to add an @channel mention that notifies every member. Used for channel and thread replies only; leave empty to mention nobody.",
+      "type": "multiselect",
+      "label": "Also notify",
+      "required": false,
+      "dependsOn": [],
+      "customHelp": "Enter Slack user IDs separated by commas, e.g. U0A6THCVAH1, or the word channel to notify everyone. To find a user ID, use Get all Channel Members: the member's id.",
+      "placeholder": "Select People",
+      "customPlaceholder": "[\"U0A6THCVAH1\", \"U082S1U4DDL\"]",
+      "visibilityCondition": "context?.inputData?.destination?.thread_ts || context?.inputData?.destination?.[\"channel_id\"]?.[0]"
+    },
+    "destination.reply_broadcast": {
+      "key": "destination.reply_broadcast",
+      "help": "Yes also posts the reply to the main channel feed so everyone in the channel sees it, not only people following the thread. No (the default) keeps it inside the thread.",
+      "type": "boolean",
+      "label": "Also Send to Channel",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": false,
+      "dependsOn": [],
+      "placeholder": "select ",
+      "visibilityCondition": "context?.inputData?.destination?.thread_ts "
+    },
+    "destination.thread_channel_id": {
+      "key": "destination.thread_channel_id",
+      "help": "The channel that holds the thread. Select one from the list, or enter a single channel ID such as C082WLRJLAA (a channel name also works).",
+      "type": "dropdown",
+      "label": "On",
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "Enter a single channel ID (e.g. C082WLRJLAA), or a channel name. To find the ID, use List all Public Channels: the channel's id.",
+      "placeholder": "Select Channel",
+      "customInputLabel": "Enter Channel ID",
+      "customPlaceholder": "C082WLRJLAA",
+      "visibilityCondition": "context?.inputData?.destination?.messageto === 'thread'"
+    }
+  },
+  "inputFields": [
+    {
+      "key": "destination",
+      "type": "input groups",
+      "label": "",
+      "fields": [
+        {
+          "key": "messageto",
+          "help": "Where the message goes: a channel (one or more), a direct message to each selected user, or a reply inside an existing thread. Defaults to Channel.",
+          "type": "dropdown",
+          "label": "Send Message To ",
+          "options": [
+            {
+              "label": "Channel",
+              "value": "channel"
+            },
+            {
+              "label": "User (direct message)",
+              "value": "user"
+            },
+            {
+              "label": "Thread as reply",
+              "value": "thread"
+            }
+          ],
+          "required": true,
+          "placeholder": "type",
+          "defaultValue": {
+            "label": "Channel",
+            "value": "channel"
+          }
+        },
+        {
+          "key": "thread_channel_id",
+          "help": "The channel that holds the thread. Select one from the list, or enter a single channel ID such as C082WLRJLAA (a channel name also works).",
+          "type": "dropdown",
+          "label": "On",
+          "required": true,
+          "customHelp": "Enter a single channel ID (e.g. C082WLRJLAA), or a channel name. To find the ID, use List all Public Channels: the channel's id.",
+          "placeholder": "Select Channel",
+          "customInputLabel": "Enter Channel ID",
+          "optionsGenerator": "return await get_all_channel() ",
+          "customPlaceholder": "C082WLRJLAA",
+          "visibilityCondition": "context?.inputData?.destination?.messageto === 'thread'"
+        },
+        {
+          "key": "channel_id",
+          "help": "One or more channels to post to. Select from the list, or enter channel names (with or without #) or channel IDs. The same message is posted to each channel, one after another; a name that matches no channel stops the run with an error.",
+          "type": "multiselect",
+          "label": "Channels",
+          "required": true,
+          "customHelp": "Enter channel names or IDs separated by commas (e.g. general, #random, C082ACF6XQQ). Names are matched ignoring case. To find a channel ID, use List all Public Channels: the channel's id (List all Private Channels for private ones).",
+          "placeholder": "Select Channel",
+          "customInputLabel": "Channel IDs",
+          "optionsGenerator": "return await get_all_channel() ",
+          "customPlaceholder": "[\"C082ACF6XQQ\",\"C082WLRJLAA\"]",
+          "visibilityCondition": "context?.inputData?.destination?.messageto === \"channel\""
+        },
+        {
+          "key": "userId",
+          "help": "One or more people to message directly. The same message is sent to each user as a direct message from the bot. The Also notify field is ignored in this mode.",
+          "type": "multiselect",
+          "label": "Users",
+          "required": true,
+          "customHelp": "Enter Slack user IDs separated by commas, e.g. U0A6THCVAH1, U082S1U4DDL. To find a user ID, use Get all Channel Members: the member's id.",
+          "placeholder": "select user",
+          "customInputLabel": "Enter User Id",
+          "optionsGenerator": "return await get_all_users_of_workspace() ",
+          "customPlaceholder": "[\"43446456\", \"345345646\"]",
+          "visibilityCondition": "context?.inputData?.destination?.messageto === \"user\""
+        },
+        {
+          "key": "thread_ts",
+          "help": "The message to reply to. Select one from the list, or enter its message ID (the ts value, e.g. 1774073738.822629). The reply is posted inside that message's thread.",
+          "type": "dropdown",
+          "label": "Thread",
+          "required": true,
+          "customHelp": "Enter the message ID (ts), e.g. 1774073738.822629. To find it, use Get Messages from Slack: the message's ts.",
+          "canPaginate": false,
+          "customInputLabel": "Message Id",
+          "optionsGenerator": "return await get_sendmessage_messages(context?.inputData?.destination.thread_channel_id) ",
+          "customPlaceholder": "1774073738.822629",
+          "visibilityCondition": "context?.inputData?.destination?.thread_channel_id"
+        },
+        {
+          "key": "tagged_users",
+          "help": "People to mention at the top of the message, each as @name followed by a blank line. Pick Everyone in the channel to add an @channel mention that notifies every member. Used for channel and thread replies only; leave empty to mention nobody.",
+          "type": "multiselect",
+          "label": "Also notify",
+          "required": false,
+          "customHelp": "Enter Slack user IDs separated by commas, e.g. U0A6THCVAH1, or the word channel to notify everyone. To find a user ID, use Get all Channel Members: the member's id.",
+          "placeholder": "Select People",
+          "optionsGenerator": "try {\n  let users = [];\n  let cursor = null;\n  do {\n    const response = await axios.request({\n      method: 'get',\n      url: 'https://slack.com/api/users.list',\n      params: {\n        limit: 999,\n        cursor: cursor || undefined\n      }\n    });\n    if (!response.data.ok) {\n      throw new Error(response.data.error);\n    }\n    users.push(...response.data.members);\n    cursor = response.data.response_metadata?.next_cursor || null;\n  } while (cursor);\n\n  if (!users.length) {\n    return {\n      message: \"No users found, please make sure there is an available user to fetch\"\n    };\n  }\n\n  const staticOptions = [\n    { label: 'Everyone in the channel', value: 'channel', sample: '@channel' }\n  ];\n\n  const userOptions = users\n    .filter(member => member.id !== 'USLACKBOT')\n    .map(member => ({\n      label: member.real_name || member.name,\n      value: member.id,\n      sample: member.id\n    }));\n\n  return [...staticOptions, ...userOptions];\n\n} catch (error) {\n  throw error;\n}",
+          "customPlaceholder": "[\"U0A6THCVAH1\", \"U082S1U4DDL\"]",
+          "visibilityCondition": "context?.inputData?.destination?.thread_ts || context?.inputData?.destination?.[\"channel_id\"]?.[0]"
+        },
+        {
+          "key": "reply_broadcast",
+          "help": "Yes also posts the reply to the main channel feed so everyone in the channel sees it, not only people following the thread. No (the default) keeps it inside the thread.",
+          "type": "boolean",
+          "label": "Also Send to Channel",
+          "options": [
+            {
+              "label": "Yes",
+              "value": true
+            },
+            {
+              "label": "No",
+              "value": false
+            }
+          ],
+          "required": false,
+          "placeholder": "select ",
+          "visibilityCondition": "context?.inputData?.destination?.thread_ts "
+        }
+      ]
+    },
+    {
+      "key": "markdown_content",
+      "help": "The message text, sent as given. Slack formatting works: *bold*, _italic_, ~strike~, `code`, links as <https://example.com|link text>, and a mention as <@USER_ID>. Plain text is fine.",
+      "type": "markdown",
+      "label": "With message",
+      "required": true,
+      "placeholder": "Type your message here...",
+      "visibilityCondition": "context?.inputData?.destination?.channel_id || context?.inputData?.destination?.thread_ts || context?.inputData?.destination?.userId"
+    },
+    {
+      "key": "buttons",
+      "help": "Optional link buttons under the message. Each entry is one button: the key is the button label, the value is the URL it opens (e.g. Open Ticket = https://example.com/t/1). Buttons are styled alternately green and red in the order given. Leave empty for no buttons.",
+      "type": "dictionary",
+      "label": "Action Buttons",
+      "required": false,
+      "template": {
+        "key": {
+          "help": "Button label shown to the reader, e.g. Open Ticket. The first letter is capitalised.",
+          "type": "string",
+          "placeholder": "Click Me"
+        },
+        "value": {
+          "help": "Full URL the button opens, starting with https://.",
+          "type": "string",
+          "placeholder": "https://www.example.com"
+        }
+      }
+    },
+    {
+      "key": "schedule_type",
+      "help": "Leave empty to send immediately. Specific Date & Time sends at the time you enter in the At field; Delay sends that many minutes from now. A scheduled message is queued in Slack and the response carries a scheduled_message_id instead of the sent message.",
+      "type": "dropdown",
+      "label": "Schedule With",
+      "options": [
+        {
+          "label": "Specific Date & Time",
+          "value": "datetime"
+        },
+        {
+          "label": "Delay",
+          "value": "delay"
+        }
+      ],
+      "required": false,
+      "placeholder": "Select"
+    },
+    {
+      "key": "delay_value",
+      "help": "Whole minutes from now to wait before the message is sent, e.g. 10. Must be greater than 0.",
+      "type": "number",
+      "label": "Delay (in minutes)",
+      "required": true,
+      "placeholder": "10",
+      "visibilityCondition": "context?.inputData?.schedule_type === 'delay'"
+    },
+    {
+      "key": "post_at",
+      "help": "When to send, as YYYY-MM-DD HH:mm in 24-hour India Standard Time (UTC+5:30), e.g. 2026-02-05 18:07. Slack rejects times in the past or too far ahead.",
+      "type": "string",
+      "label": "At",
+      "required": true,
+      "placeholder": "2026-02-05 18:07",
+      "visibilityCondition": "context?.inputData?.schedule_type === 'datetime'"
+    },
+    {
+      "key": "bot_details",
+      "type": "input groups",
+      "label": "Bot Details",
+      "fields": [
+        {
+          "key": "bot_name",
+          "help": "Name shown as the sender. Defaults to viaSocket if left blank.",
+          "type": "string",
+          "label": "Display Name",
+          "required": false,
+          "placeholder": "viaSocket"
+        },
+        {
+          "key": "icon_type",
+          "help": "Choose how to set the sender's icon: an emoji code or an image URL. Leave empty to use the default viaSocket logo.",
+          "type": "dropdown",
+          "label": "Custom Icon Type",
+          "options": [
+            {
+              "label": "Emoji",
+              "value": "emoji"
+            },
+            {
+              "label": "Image URL",
+              "value": "url"
+            }
+          ],
+          "required": false,
+          "placeholder": "Select"
+        },
+        {
+          "key": "emoji",
+          "help": "Paste the emoji short code that will be used as the bot's icon, e.g., :smile:. You can find emojis code [here](https://www.webfx.com/tools/emoji-cheat-sheet/). Without a code the default viaSocket logo is used.",
+          "type": "string",
+          "label": "Emoji Code",
+          "required": false,
+          "placeholder": ":smile:",
+          "visibilityCondition": "context.inputData.bot_details.icon_type === 'emoji'"
+        },
+        {
+          "key": "url",
+          "help": "Public image URL for the sender's icon, e.g. https://example.com/logo.png. Defaults to the viaSocket logo if left blank.",
+          "type": "string",
+          "label": "Icon Image URL",
+          "required": false,
+          "placeholder": "https://stuff.thingsofbrand.com/viasocket.com/images/imgf_logo-2.png",
+          "visibilityCondition": "context.inputData.bot_details.icon_type === 'url'"
+        }
+      ]
+    },
+    {
+      "key": "preview",
+      "type": "input groups",
+      "label": "Preview",
+      "fields": [
+        {
+          "key": "unfurl_links",
+          "help": "Expand URLs in the message as preview cards. Leave empty to use Slack's default.",
+          "type": "dropdown",
+          "label": "Show Link Preview",
+          "options": [
+            {
+              "label": "Yes, show link previews",
+              "value": true
+            },
+            {
+              "label": "No, keep message clean",
+              "value": false
+            }
+          ],
+          "required": false,
+          "placeholder": "Select"
+        },
+        {
+          "key": "unfurl_media",
+          "help": "Show images, videos and GIFs from links inline in the message. Leave empty to use Slack's default.",
+          "type": "dropdown",
+          "label": "Show Media Preview",
+          "options": [
+            {
+              "label": "Yes, show media inline",
+              "value": true
+            },
+            {
+              "label": "No, show only the URL",
+              "value": false
+            }
+          ],
+          "required": false,
+          "placeholder": "Select"
+        }
+      ]
+    }
+  ]
+}

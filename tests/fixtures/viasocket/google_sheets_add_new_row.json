@@ -1,0 +1,179 @@
+{
+  "steps": {
+    "root": [
+      "spreadsheet_Id",
+      "grid_Id",
+      "column_key",
+      "column_selected",
+      "column_name"
+    ],
+    "column_name": []
+  },
+  "blocks": {
+    "grid_Id": {
+      "key": "grid_Id",
+      "help": "The tab to add the row to. Pick a tab, or enter its numeric sheet ID (the gid= value in the URL, for example 0) or its exact tab name. A name made only of digits is read as a sheet ID. from List Spreadsheet Tabs: a tab's sheetId or title.",
+      "type": "dropdown",
+      "label": "Sheet",
+      "required": true,
+      "dependsOn": [
+        "spreadsheet_Id"
+      ],
+      "customHelp": "Enter the sheet ID (the gid= value in the spreadsheet URL, for example 38470421) or the exact tab name.",
+      "placeholder": "Choose Sheet",
+      "customInputLabel": "Enter Sheet ID",
+      "customPlaceholder": "38470421"
+    },
+    "column_key": {
+      "key": "column_key",
+      "help": "Yes: row 1 of the tab holds column names and you pick columns by name. No: you pick columns by letter (A, B, AA). Default Yes.",
+      "type": "boolean",
+      "label": "Does your first row contain column name?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "children": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "Enter \"true\" if the first row contains the column name, else \"false\".",
+      "placeholder": "Choose Option",
+      "defaultValue": {
+        "label": "Yes",
+        "value": true
+      },
+      "customPlaceholder": "true ",
+      "visibilityCondition": "context?.inputData?.spreadsheet_Id && context?.inputData?.grid_Id"
+    },
+    "column_name": {
+      "key": "column_name",
+      "help": "One value per selected column, keyed by the column name (dots in a name become underscores; a repeated name is keyed Name--C) or by the column letter when row 1 has no names. Values are entered as if typed into the sheet: numeric values are saved as numbers (leading zeros are lost), dates are recognised as dates, and text starting with = is a formula. Text is trimmed. At least one value must be non-empty, otherwise the action fails with \"Empty row cannot be created\"; an empty value leaves the cell empty.",
+      "type": "input groups",
+      "label": "Column Values",
+      "required": true,
+      "dependsOn": [
+        "spreadsheet_Id",
+        "grid_Id",
+        "column_key",
+        "column_selected"
+      ],
+      "fieldsGenerator": "const spreadsheet_Id = context?.inputData?.spreadsheet_Id;\nconst sheetIdentifier = context?.inputData?.grid_Id;\nconst column_key = context?.inputData?.column_key ?? true;\nconst selectedColumns = context?.inputData?.column_selected || [];\n \nif (selectedColumns.length === 0) {\n  return { message: \"Please reselect columns. No columns were selected.\" };\n}\n\nfunction getColumnLetter(index) {\n  let letter = '';\n  let temp = index;\n  while (temp >= 0) {\n    letter = String.fromCharCode(65 + (temp % 26)) + letter;\n    temp = Math.floor(temp / 26) - 1;\n  }\n  return letter || 'A';\n}\n\nlet inputFields = [];\n\nif (!column_key) {\n  // ==================== LETTER MODE (column_key = false) ====================\n  inputFields = selectedColumns.map(selected => {\n    const columnLetter = selected.trim().toUpperCase();\n    if (!/^[A-Z]+$/.test(columnLetter)) return null;\n    return {\n      key: columnLetter,\n      label: `Column ${columnLetter}`,\n      type: 'string',\n      required: true,\n      help: `Enter value for Column ${columnLetter}`,\n      placeholder: `Map data or enter value`\n    };\n  });\n} else {\n  // ==================== NAME MODE (column_key = true) ====================\n  const allColumns = await fetchSheetColumns(spreadsheet_Id, sheetIdentifier, true);\n\n  // Count name occurrences for duplicate detection\n  const nameCount = {};\n  allColumns.forEach(col => {\n    nameCount[col.label] = (nameCount[col.label] || 0) + 1;\n  });\n\n  inputFields = selectedColumns.map(selectedValue => {\n    // Find the matching column object\n    const matchedCol = allColumns.find(col => col.value === selectedValue);\n    if (!matchedCol) return null;\n\n    const originalLabel = matchedCol.label;\n    const isDuplicate = nameCount[originalLabel] > 1;\n\n    // === Correct way to get column letter ===\n    let columnLetter = 'A';\n    let columnIndex = -1;\n\n    if (selectedValue.includes('--')) {\n      // Case: duplicate column → value = \"Status--D\"\n      const parts = selectedValue.split('--');\n      columnLetter = parts[1].trim().toUpperCase();\n    } else {\n      // Case: unique column → value = \"Name\"\n      // Find its actual position in the sheet\n      columnIndex = allColumns.findIndex(col => col.value === selectedValue);\n      columnLetter = getColumnLetter(columnIndex);\n    }\n\n    let key, label;\n\n    if (isDuplicate) {\n      // Duplicate → key = \"Label_With_No_Dots--D\"\n      // Only replace dots (.) with underscores (_)\n      const safeName = originalLabel.replace(/\\./g, '_');\n\n      key = `${safeName}--${columnLetter}`;\n      label = `${originalLabel} (Column ${columnLetter})`;\n    } else {\n      // Unique → key = cleaned name (only replace dots with underscores)\n      key = originalLabel.replace(/\\./g, '_');\n      label = originalLabel;\n    }\n\n    return {\n      key,\n      label,\n      type: 'string',\n      required: true,\n      help: `Enter value for ${originalLabel}`,\n      placeholder: `Map data or enter value`\n    };\n  });\n}\n\ninputFields = inputFields.filter(Boolean);\n\nif (inputFields.length === 0) {\n  return { message: \"No valid columns selected. Please reselect columns.\" };\n}\n\nreturn inputFields;"
+    },
+    "spreadsheet_Id": {
+      "key": "spreadsheet_Id",
+      "help": "The spreadsheet to add the row to. Pick one, or enter its ID (the part of the spreadsheet URL between /d/ and /edit). from List Spreadsheets: the spreadsheet ID.",
+      "type": "dropdown",
+      "label": "Spreadsheet",
+      "required": true,
+      "dependsOn": [],
+      "customHelp": "You will find the Spreadsheet ID on the spreadsheet URL https://docs.google.com/spreadsheets/d/{spreadsheet_Id}/ or you can use the action like search spreadsheet or list spreadsheet.",
+      "canPaginate": true,
+      "placeholder": "Choose Spreadsheet",
+      "enableSearchApi": true,
+      "customInputLabel": "Enter Spreadsheet ID",
+      "customPlaceholder": "1PBtrnuRN_xfmilW79NgD70Z3Z0NsGs5*****"
+    },
+    "column_selected": {
+      "key": "column_selected",
+      "help": "The columns to fill in the new row. By column name: pick names exactly as written in row 1 (a name used by more than one column is shown as Name--C, with the column letter). By letter: enter letters such as A, B, AA. Columns you do not select stay empty in the new row. A name not found in row 1 is not written to the sheet, but its value is still returned in the response.",
+      "type": "multiselect",
+      "label": "Columns",
+      "required": true,
+      "dependsOn": [
+        "spreadsheet_Id",
+        "grid_Id",
+        "column_key"
+      ],
+      "placeholder": "Select Columns to Insert Data",
+      "customInputLabel": "Enter Column name in array.",
+      "customPlaceholder": " [\"Title\", \"Status\"]"
+    }
+  },
+  "inputFields": [
+    {
+      "key": "spreadsheet_Id",
+      "help": "The spreadsheet to add the row to. Pick one, or enter its ID (the part of the spreadsheet URL between /d/ and /edit). from List Spreadsheets: the spreadsheet ID.",
+      "type": "dropdown",
+      "label": "Spreadsheet",
+      "required": true,
+      "customHelp": "You will find the Spreadsheet ID on the spreadsheet URL https://docs.google.com/spreadsheets/d/{spreadsheet_Id}/ or you can use the action like search spreadsheet or list spreadsheet.",
+      "canPaginate": true,
+      "placeholder": "Choose Spreadsheet",
+      "enableSearchApi": true,
+      "customInputLabel": "Enter Spreadsheet ID",
+      "optionsGenerator": "try{\n  const pageToken = context?.paginateData?.['spreadsheet_Id']\n  const searchText = __searchText\n  const pageSize = 1000;\n  return await fetchSpreadsheets(pageToken,searchText,pageSize) \n}catch(e){\n  throw e;\n}",
+      "customPlaceholder": "1PBtrnuRN_xfmilW79NgD70Z3Z0NsGs5*****"
+    },
+    {
+      "key": "grid_Id",
+      "help": "The tab to add the row to. Pick a tab, or enter its numeric sheet ID (the gid= value in the URL, for example 0) or its exact tab name. A name made only of digits is read as a sheet ID. from List Spreadsheet Tabs: a tab's sheetId or title.",
+      "type": "dropdown",
+      "label": "Sheet",
+      "required": true,
+      "customHelp": "Enter the sheet ID (the gid= value in the spreadsheet URL, for example 38470421) or the exact tab name.",
+      "placeholder": "Choose Sheet",
+      "customInputLabel": "Enter Sheet ID",
+      "optionsGenerator": "try{\n  const spreadsheet_Id = context?.inputData?.spreadsheet_Id;\nreturn await fetchSheetsWithID(spreadsheet_Id);\n}catch(e){\nthrow e;\n}",
+      "customPlaceholder": "38470421"
+    },
+    {
+      "key": "column_key",
+      "help": "Yes: row 1 of the tab holds column names and you pick columns by name. No: you pick columns by letter (A, B, AA). Default Yes.",
+      "type": "boolean",
+      "label": "Does your first row contain column name?",
+      "options": [
+        {
+          "label": "Yes",
+          "value": true
+        },
+        {
+          "label": "No",
+          "value": false
+        }
+      ],
+      "required": true,
+      "customHelp": "Enter \"true\" if the first row contains the column name, else \"false\".",
+      "placeholder": "Choose Option",
+      "defaultValue": {
+        "label": "Yes",
+        "value": true
+      },
+      "customPlaceholder": "true ",
+      "visibilityCondition": "context?.inputData?.spreadsheet_Id && context?.inputData?.grid_Id"
+    },
+    {
+      "key": "column_selected",
+      "help": "The columns to fill in the new row. By column name: pick names exactly as written in row 1 (a name used by more than one column is shown as Name--C, with the column letter). By letter: enter letters such as A, B, AA. Columns you do not select stay empty in the new row. A name not found in row 1 is not written to the sheet, but its value is still returned in the response.",
+      "type": "multiselect",
+      "label": "Columns",
+      "required": true,
+      "placeholder": "Select Columns to Insert Data",
+      "customInputLabel": "Enter Column name in array.",
+      "optionsGenerator": "const spreadsheet_Id = context?.inputData?.spreadsheet_Id;\nconst sheetIdentifier = context?.inputData?.grid_Id;\nconst column_key = context?.inputData?.column_key ?? true;\n\nreturn await fetchSheetColumns(spreadsheet_Id, sheetIdentifier, column_key);",
+      "customPlaceholder": " [\"Title\", \"Status\"]"
+    },
+    {
+      "key": "column_name",
+      "help": "One value per selected column, keyed by the column name (dots in a name become underscores; a repeated name is keyed Name--C) or by the column letter when row 1 has no names. Values are entered as if typed into the sheet: numeric values are saved as numbers (leading zeros are lost), dates are recognised as dates, and text starting with = is a formula. Text is trimmed. At least one value must be non-empty, otherwise the action fails with \"Empty row cannot be created\"; an empty value leaves the cell empty.",
+      "type": "input groups",
+      "label": "Column Values",
+      "required": true,
+      "fieldsGenerator": "const spreadsheet_Id = context?.inputData?.spreadsheet_Id;\nconst sheetIdentifier = context?.inputData?.grid_Id;\nconst column_key = context?.inputData?.column_key ?? true;\nconst selectedColumns = context?.inputData?.column_selected || [];\n \nif (selectedColumns.length === 0) {\n  return { message: \"Please reselect columns. No columns were selected.\" };\n}\n\nfunction getColumnLetter(index) {\n  let letter = '';\n  let temp = index;\n  while (temp >= 0) {\n    letter = String.fromCharCode(65 + (temp % 26)) + letter;\n    temp = Math.floor(temp / 26) - 1;\n  }\n  return letter || 'A';\n}\n\nlet inputFields = [];\n\nif (!column_key) {\n  // ==================== LETTER MODE (column_key = false) ====================\n  inputFields = selectedColumns.map(selected => {\n    const columnLetter = selected.trim().toUpperCase();\n    if (!/^[A-Z]+$/.test(columnLetter)) return null;\n    return {\n      key: columnLetter,\n      label: `Column ${columnLetter}`,\n      type: 'string',\n      required: true,\n      help: `Enter value for Column ${columnLetter}`,\n      placeholder: `Map data or enter value`\n    };\n  });\n} else {\n  // ==================== NAME MODE (column_key = true) ====================\n  const allColumns = await fetchSheetColumns(spreadsheet_Id, sheetIdentifier, true);\n\n  // Count name occurrences for duplicate detection\n  const nameCount = {};\n  allColumns.forEach(col => {\n    nameCount[col.label] = (nameCount[col.label] || 0) + 1;\n  });\n\n  inputFields = selectedColumns.map(selectedValue => {\n    // Find the matching column object\n    const matchedCol = allColumns.find(col => col.value === selectedValue);\n    if (!matchedCol) return null;\n\n    const originalLabel = matchedCol.label;\n    const isDuplicate = nameCount[originalLabel] > 1;\n\n    // === Correct way to get column letter ===\n    let columnLetter = 'A';\n    let columnIndex = -1;\n\n    if (selectedValue.includes('--')) {\n      // Case: duplicate column → value = \"Status--D\"\n      const parts = selectedValue.split('--');\n      columnLetter = parts[1].trim().toUpperCase();\n    } else {\n      // Case: unique column → value = \"Name\"\n      // Find its actual position in the sheet\n      columnIndex = allColumns.findIndex(col => col.value === selectedValue);\n      columnLetter = getColumnLetter(columnIndex);\n    }\n\n    let key, label;\n\n    if (isDuplicate) {\n      // Duplicate → key = \"Label_With_No_Dots--D\"\n      // Only replace dots (.) with underscores (_)\n      const safeName = originalLabel.replace(/\\./g, '_');\n\n      key = `${safeName}--${columnLetter}`;\n      label = `${originalLabel} (Column ${columnLetter})`;\n    } else {\n      // Unique → key = cleaned name (only replace dots with underscores)\n      key = originalLabel.replace(/\\./g, '_');\n      label = originalLabel;\n    }\n\n    return {\n      key,\n      label,\n      type: 'string',\n      required: true,\n      help: `Enter value for ${originalLabel}`,\n      placeholder: `Map data or enter value`\n    };\n  });\n}\n\ninputFields = inputFields.filter(Boolean);\n\nif (inputFields.length === 0) {\n  return { message: \"No valid columns selected. Please reselect columns.\" };\n}\n\nreturn inputFields;"
+    }
+  ]
+}
